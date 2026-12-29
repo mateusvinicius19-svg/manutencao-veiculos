@@ -1,0 +1,10 @@
+// Abre sem internet: tenta a rede e, se falhar, usa a cópia guardada. As fontes vêm primeiro da cópia.
+const C='carros-1',BASE=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('carros-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;const u=new URL(e.request.url),font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+  if(!font&&u.origin!==location.origin)return;
+  const save=r=>{if(r.ok||r.type==='opaque'){const c=r.clone();e.waitUntil(caches.open(C).then(x=>x.put(e.request,c)))}return r};
+  e.respondWith(font?caches.match(e.request).then(h=>h||fetch(e.request).then(save)):fetch(e.request).then(save).catch(()=>caches.match(e.request).then(h=>h||(e.request.mode==='navigate'?caches.match('./'):Response.error()))));
+});
