@@ -1,5 +1,5 @@
 // Abre sem internet: tenta a rede (sem cópia velha do navegador) e, se falhar, usa a cópia guardada. As fontes vêm primeiro da cópia.
-const C='carros-5',BASE=['./','manifest.webmanifest','icone-v2-192.png','icone-v2-512.png'];
+const C='carros-6',BASE=['./','manifest.webmanifest','icone-v3-192.png','icone-v3-512.png',...['prata','branco','preto','cinza','vermelho','vinho','azul','verde','amarelo','bege'].map(c=>`carros/${c}.webp`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('carros-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
