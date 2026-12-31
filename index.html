@@ -8,7 +8,7 @@
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <title>Manutenção dos veículos</title>
-<meta name="claude:search" content="Aplicativo de carro em português para manutenção e pagamentos. Mostra um painel com ponteiro, o km do veículo, o que está vencido ou perto de vencer, uma agenda do que vem pela frente, os gastos por mês com gráfico, o consumo por abastecimento, a comparação de etanol com gasolina, um guia das luzes do painel, a ficha para venda e uma área de Detran com IPVA, licenciamento, multas e parcelamentos. A pessoa registra serviços, marca parcelas pagas, lê prints de débitos com o Claude e ajusta intervalos. Visual grafite de painel digital, com desenho do carro na cor escolhida. Também: controle de troca de óleo, vehicle maintenance tracker.">
+<meta name="claude:search" content="Aplicativo de carro em português para manutenção e pagamentos. Mostra um painel com ponteiro, o km do veículo, o que está vencido ou perto de vencer, uma agenda do que vem pela frente, os gastos por mês com gráfico, o consumo por abastecimento, a comparação de etanol com gasolina, um guia das luzes do painel, a ficha para venda, a leitura de scanner OBD2 por Bluetooth e uma área de Detran com IPVA, licenciamento, multas e parcelamentos. A pessoa registra serviços, marca parcelas pagas, lê prints de débitos com o Claude e ajusta intervalos. Visual grafite de painel digital, com desenho do carro na cor escolhida. Também: controle de troca de óleo, vehicle maintenance tracker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=Saira:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#121518;--card:#1d2126;--up:#2a3037;--ink:#f4f6f8;--mut:#a9b2bd;--line:#323941;--late:#ff7466;--soon:#ffc648;--ok:#cfd8e2}
@@ -36,21 +36,32 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #car{display:block;width:100%;max-width:520px;margin:2px auto 0;height:auto}
 #cl{position:relative;background:var(--card);border-radius:26px;margin-top:-6px;padding:16px 16px 18px;text-align:center;box-shadow:0 -1px 0 #ffffff24}
 #cl>svg{display:block;width:100%;max-width:330px;margin:auto}
-#arc{transition:stroke-dashoffset .6s}
+#arc{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.3,1)}
 #kmv{position:absolute;left:0;right:0;top:84px}
 #kmv b{display:block;font:700 40px/1 "Saira Semi Condensed",Saira,sans-serif;font-variant-numeric:tabular-nums}
 #top.min{background:none}#top.min h1{font-size:26px}#top.min #cars{padding-bottom:10px}
+#car .rd{transform-box:fill-box;transform-origin:center}
+.go #car{animation:chega 1.1s cubic-bezier(.16,.8,.3,1)}.go #car .rd{animation:roda 1.1s cubic-bezier(.16,.8,.3,1)}.go #ft{animation:foto .9s ease-out}
+@keyframes chega{from{transform:translateX(-70%)}}@keyframes roda{from{transform:rotate(-720deg)}}@keyframes foto{from{opacity:0;transform:scale(1.06)}}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}}@keyframes cresce{from{transform:scaleY(0)}}@keyframes enche{from{transform:scaleX(0)}}
+main section.in>*,main section.in #h-res>*,main section.in #h-comb>*{animation:sobe .42s ease-out backwards}main section.in>*:nth-child(2){animation-delay:.06s}main section.in>*:nth-child(3){animation-delay:.12s}main section.in>*:nth-child(n+4){animation-delay:.18s}
+main section.in .stk{animation:cresce .6s .15s cubic-bezier(.2,.8,.3,1) backwards;transform-origin:bottom}main section.in .bar i{animation:enche .7s .2s ease-out backwards;transform-origin:left}
+dialog[open]{animation:sobe .28s ease-out}dialog::backdrop{backdrop-filter:blur(3px)}
+#top{position:relative;overflow:hidden}#top .w{position:relative}#ft{position:absolute;inset:0 0 auto;height:min(92vw,430px);background:center/cover;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}#ft::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0d0fd9,#0b0d0f59 48%,#0b0d0f00 70%)}
+#esp{height:min(50vw,235px)}#pf{position:absolute;right:16px;z-index:2;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:15px;background:#0b0d0fa6;color:var(--ink);top:66px}
+#ag{transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform-origin:160px 150px}
 #kmb{min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--up);font-weight:600;margin-top:10px}
 #nx{margin-top:16px;font-size:18px;font-weight:600}#nxs{font-size:15px}
 #kmn{margin-top:12px;font-size:15px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:350px){#kmv{top:74px}#kmv b{font-size:38px}}
 </style>
-<header id="top"><div class="w">
+<header id="top"><div id="ft" hidden></div><div class="w">
 <div id="cars"></div>
 <h1 id="nome">Manutenção dos veículos</h1><p id="sub">Carregando seus dados…</p>
+<button id="pf" type="button" data-do="foto" aria-label="Trocar foto do veículo" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></svg></button><div id="esp" hidden></div><input id="f-foto" type="file" accept="image/*" hidden aria-label="Foto do veículo">
 <svg id="car" viewBox="0 0 460 158" role="img" aria-label="Desenho do veículo" hidden></svg>
 <div id="cl" hidden>
-<svg viewBox="0 0 320 186" aria-hidden="true"><g id="tk" stroke="#8b95a1" stroke-width="2"></g><path d="M36.9 171.7A125 125 0 1 1 283.1 171.7" fill="none" stroke="#323941" stroke-width="12" stroke-linecap="round"/><path id="arc" pathLength="100" d="M36.9 171.7A125 125 0 1 1 283.1 171.7" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="100 200" stroke-dashoffset="100"/></svg>
+<svg viewBox="0 0 320 186" aria-hidden="true"><g id="tk" stroke="#8b95a1" stroke-width="2"></g><path d="M36.9 171.7A125 125 0 1 1 283.1 171.7" fill="none" stroke="#323941" stroke-width="12" stroke-linecap="round"/><path id="arc" pathLength="100" d="M36.9 171.7A125 125 0 1 1 283.1 171.7" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="100 200" stroke-dashoffset="100"/><g id="ag"><path d="M43 146.500l15 3.500-15 3.500z" fill="#f4f6f8"/></g><g fill="#a9b2bd" font-size="12.500" font-weight="600" text-anchor="middle"><text x="76" y="185">trocado</text><text x="246" y="185">trocar</text></g></svg>
 <div id="kmv"><b id="kmt"></b><span class="mut">km rodados</span><br><button id="kmb" type="button" data-do="km">Atualizar km</button></div>
 <p id="nx"></p><p id="nxs"></p><p id="kmn" hidden></p></div>
 </div></header>
@@ -75,7 +86,11 @@ main{padding-top:16px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.acts .btn{flex:1 1 auto}
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:10px}
 .quick button{min-height:84px;border:0;border-radius:18px;background:var(--up);font-weight:600;font-size:15px;display:grid;justify-items:center;align-content:center;gap:7px;padding:8px 4px}
-.q4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}.q4 button{font-size:14px;line-height:1.2;min-height:92px;align-content:start;padding-top:16px}
+.q4{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}.q4 button{font-size:14.5px;line-height:1.2;min-height:112px;align-content:start;padding-top:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 20%,#22272d),#1d2126 75%)}.q4 button:active,.btn:active,nav button:active{transform:scale(.97)}
+.q4 em{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:color-mix(in srgb,var(--k) 88%,#000);color:#0d1013}
+.row .ic[style]{background:color-mix(in srgb,var(--k) 20%,#22272d);color:var(--k)}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:8px}.live div{background:var(--bg);border-radius:18px;padding:14px}.live b{display:block;font:700 34px/1.05 "Saira Semi Condensed",Saira,sans-serif;font-variant-numeric:tabular-nums}.live b small{font-size:16px;font-weight:600;color:var(--mut);margin-left:4px}.live .bar{margin-top:10px}.live .bar i{transition:width .35s}
+.cod{background:var(--bg);border-radius:18px;padding:14px}.cod>b:first-child{font:700 26px/1 "Saira Semi Condensed",Saira,sans-serif;margin-right:8px}.cod p{font-size:15px;margin-top:6px}.cod p b{font-size:17px}
 .mix{display:flex;gap:2px;height:12px;margin:12px 0}.mix i{border-radius:4px;background:var(--ok)}.mix .late{background:var(--late)}.mix .soon{background:var(--soon)}
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.hd b{font:700 28px/1.1 "Saira Semi Condensed",Saira,sans-serif}
 .pad{padding:16px}.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px}.leg span::before,.sw::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:7px}
@@ -182,16 +197,29 @@ pneus:I('Pneus',15000,60,'ro'),lub:I('Lubrificar a corrente',500,1,'tr'),rel:I('
 bat:I('Bateria',null,36,'el'),lic:I('Licenciamento',null,12,'do'),seg:I('Seguro',null,12,'do')}};
 
 const SV=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,P=d=>SV(`<path d="${d}"/>`);
-const IC={mo:P('M12 3s6 7 6 11.500a6 6 0 0 1-12 0C6 10 12 3 12 3z'),fr:SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 5.500v.1M12 18.400v.1M5.500 12h.1M18.400 12h.1"/>'),ro:SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 7v10M7 12h10"/>'),tr:P('M6 5v14M12 5v14M18 5v7M6 12h12'),el:P('M13 3L5 14h6l-1 7 8-11h-6z'),gas:P('M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3.500 20h12M7.500 7.500h4v3h-4zM14 11h2a1.500 1.500 0 0 1 1.500 1.500V16a1.500 1.500 0 0 0 3 0V9l-3-3'),flex:P('M7 4v13M3.500 13.500L7 17l3.500-3.500M17 20V7M13.500 10.500L17 7l3.500 3.500'),ou:P('M20 7a5 5 0 0 1-6.500 6L7 19.500 4.500 17 11 10.500A5 5 0 0 1 17 4l-3 3 3 3z'),
+const IC={mo:P('M12 3s6 7 6 11.500a6 6 0 0 1-12 0C6 10 12 3 12 3z'),fr:SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 5.500v.1M12 18.400v.1M5.500 12h.1M18.400 12h.1"/>'),ro:SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 7v10M7 12h10"/>'),tr:P('M6 5v14M12 5v14M18 5v7M6 12h12'),el:P('M13 3L5 14h6l-1 7 8-11h-6z'),gas:P('M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3.500 20h12M7.500 7.500h4v3h-4zM14 11h2a1.500 1.500 0 0 1 1.500 1.500V16a1.500 1.500 0 0 0 3 0V9l-3-3'),flex:P('M7 4v13M3.500 13.500L7 17l3.500-3.500M17 20V7M13.500 10.500L17 7l3.500 3.500'),obd:P('M4 8h16l-2.500 9h-11zM8 11.500v.1M12 11.500v.1M16 11.500v.1M9 14.500v.1M15 14.500v.1M12 8V4'),ou:P('M20 7a5 5 0 0 1-6.500 6L7 19.500 4.500 17 11 10.500A5 5 0 0 1 17 4l-3 3 3 3z'),
 ipva:P('M4 10l8-6 8 6M6 10v8M10 10v8M14 10v8M18 10v8M4 20h16'),lic:P('M6 3h9l4 4v14H6zM9.500 14l2 2 4-4'),multa:P('M12 4l9 16H3zM12 10v4M12 17v.1'),parc:P('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3'),seg:P('M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z')};
+const KG={mo:'#6db3ff',fr:'#c6a0ff',ro:'#56d1bd',tr:'#93a7ff',el:'#f39ad0',ou:'#cfd8e2'};
 const CT={ipva:'IPVA',lic:'Licenciamento',multa:'Multa',parc:'Parcelamento',seg:'Seguro',ou:'Outro'};
 // Vencimento do IPVA 2027 em SP: dia por final de placa, de janeiro a maio (Decreto 70.960/2026).
 const SP27=[22,11,12,13,14,15,18,19,20,21];
 const CORES={prata:'#c3c9d0',branco:'#f1f2f2',preto:'#33383e',cinza:'#7b838c',vermelho:'#c5261d',vinho:'#7a1f2b',azul:'#2a62b8',verde:'#2f7150',amarelo:'#e5b52a',bege:'#c9b796'};
-const wheel=(x,y,q)=>`<g transform="translate(${x} ${y})"><circle r="${q}" fill="#15181b"/><circle r="${q*.66}" fill="#aeb6bf"/><circle r="${q*.54}" fill="#59626c"/>${[0,72,144,216,288].map(a=>`<rect x="${-q*.08}" y="${-q*.6}" width="${q*.16}" height="${q*.6}" fill="#d5dbe1" transform="rotate(${a})"/>`).join('')}<circle r="${q*.16}" fill="#d5dbe1"/></g>`;
-const draw=v=>{const c=CORES[v.cor]||CORES.prata,mt=v.tipo==='moto',d2=/2 portas|corsa wind/i.test(v.nome+' '+(v.obs||''));return`<defs><linearGradient id="bm" x1="0" x2="1"><stop stop-color="#fff3cf" stop-opacity=".6"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5c6b7a"/><stop offset=".5" stop-color="#232b33"/></linearGradient></defs><ellipse cx="214" cy="139" rx="174" ry="7" fill="#000" opacity=".55"/>`+(mt?
+const wheel=(x,y,q)=>`<g transform="translate(${x} ${y})"><circle r="${q}" fill="#0c0e10"/><circle r="${q*.93}" fill="none" stroke="#2b3036" stroke-width="1.5"/><circle r="${q*.71}" fill="#30363d"/><circle r="${q*.46}" fill="#59616a"/><circle r="${q*.46}" fill="none" stroke="#7d868f" stroke-width="1" stroke-dasharray="1.500 3"/><g class="rd"><circle r="${q*.71}" fill="none" stroke="url(#rim)" stroke-width="3"/>${[0,72,144,216,288].map(a=>`<path d="M-3-3L-5.500 ${-q*.69}H-1.200L-.6-5zM3-3L5.500 ${-q*.69}H1.200L.6-5z" fill="url(#rim)" transform="rotate(${a})"/>`).join('')}<circle r="5.500" fill="url(#rim)"/><circle r="2.400" fill="#3a4149"/></g></g>`;
+const draw=v=>{const c=CORES[v.cor]||CORES.prata,mt=v.tipo==='moto',tx=v.nome+' '+(v.obs||''),d2=/2 portas|corsa wind/i.test(tx),red=/corsa/i.test(tx)&&!(+v.ano>2002);return`<defs><linearGradient id="bm" x1="0" x2="1"><stop stop-color="#fff3cf" stop-opacity=".6"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8296a8"/><stop offset=".45" stop-color="#2b3640"/><stop offset="1" stop-color="#11161b"/></linearGradient></defs><linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3f6f8"/><stop offset="1" stop-color="#99a3ad"/></linearGradient><radialGradient id="ch"><stop stop-color="#000" stop-opacity=".85"/><stop offset=".7" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><ellipse cx="214" cy="140" rx="190" ry="11" fill="url(#ch)"/>`+(mt?
 `<path d="M322 62L460 46V120z" fill="url(#bm)"/>${wheel(108,102,36)}${wheel(306,102,36)}<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M306 102L276 38M108 102l92-8" stroke="#aeb6bf" stroke-width="8"/><path d="M276 40l-22-12" stroke="#d5dbe1" stroke-width="6"/><path d="M96 118l90 0 26-14" stroke="#8b95a1" stroke-width="9"/></g><path d="M176 74h70l10 34-24 14h-44z" fill="#48515b"/><path d="M196 86h44M198 96h44M200 106h42" stroke="#7b858f" stroke-width="3"/>${['fill="'+c+'"','fill="url(#sh)"'].map(f=>`<path d="M190 58C206 36 248 32 276 46L262 74 206 78z" ${f}/><path d="M84 50l60 4 44 8-8 14-50-4z" ${f}/>`).join('')}<path d="M100 46c30-6 70 0 94 12l-8 8c-30-6-60-8-88-10z" fill="#15181b"/><path d="M276 44l34 4c8 6 10 16 4 24l-30-2z" fill="${c}"/><path d="M310 50q12 9 5 20l-8-2z" fill="#fff3cf"/><path d="M84 50l-6 8 8 4z" fill="#ff5043"/>`
-:`<path d="M362 82L460 62V126L366 94z" fill="url(#bm)"/>${['fill="'+c+'"','fill="url(#sh)"'].map(f=>`<path d="M72 114C62 113 59 104 60 90L64 70C72 56 80 40 96 30 116 22 160 19 200 22 232 25 256 42 281 61 314 63 346 69 360 79 371 87 373 99 371 112L338 114A32 32 0 0 0 274 114H156A32 32 0 0 0 92 114z" ${f}/>`).join('')}${d2?'<path d="M88 61C93 47 101 38 113 33L146 30V61z':'<path d="M88 61C93 47 101 38 113 33L170 30V61z'}M${d2?'154 30L195 31':'179 30L197 31'}C218 33 239 47 258 61H${d2?154:179}z" fill="url(#gl)"/><path d="M106 57l18-21h11l-18 21zM196 57l17-19 8 4-14 15z" fill="#fff" opacity=".13"/><path d="${d2?'M150 62v48':'M174 62v48M150 82c-2-8-6-14-10-20'}M261 63c4 16 2 34-8 48M88 66c-2 6-2 10-1 16" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="1.6"/><path d="M66 73C140 66 250 66 352 78" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/><path d="${d2?'M160 77h13':'M158 77h11M182 77h13'}" stroke="#000" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/><path d="M156 106H274l2 8H154z" fill="#000" opacity=".4"/><path d="M245 54l14-3 5 8-15 3z" fill="${c}"/><path d="M340 74c14 2 22 8 26 17l-16-1c-6-4-9-9-10-16z" fill="#fff6dc"/><path d="M65 66l10 2-3 20H60z" fill="#e5382c"/><path d="M352 100h19v8h-17z" fill="#15181b"/>${wheel(124,113,26)}${wheel(306,113,26)}`)};
+:(()=>{const a='H340A33 33 0 0 0 273 117H158A33 33 0 0 0 91 117z',B=red?'M72 117C62 116 58 107 59 95 59 82 62 75 70 67 79 50 88 37 104 30 130 21 180 20 208 26 236 32 256 46 280 63 312 64 343 70 357 81 368 89 373 100 372 110 372 115 368 117 362 117'+a:'M70 117C62 116 59 108 59 98L61 79C62 74 65 70 70 65L91 37C97 29 106 26 118 25 150 21 186 21 212 25 236 29 258 44 284 61L340 70C356 73 366 81 369 92L372 109C372 115 368 117 362 117'+a,
+W=red?'M83 63C90 48 98 39 112 34 138 27 180 26 206 32 228 37 246 49 264 63z':'M84 62L101 40C105 35 111 33 120 32 150 28 186 28 209 32 230 36 247 47 267 62z';
+return`<path d="M364 84L460 62V128L368 97z" fill="url(#bm)"/><path d="M88 118a36 36 0 0 1 73 0M270 118a36 36 0 0 1 73 0" fill="#08090a"/><path d="M86 100h70v20H86zM270 100h72v20h-72z" fill="#08090a"/>
+<path d="${B}" fill="${c}"/><path d="${B}" fill="url(#sh)"/><path d="M61 86C150 78 270 78 366 88L370 96C270 86 150 86 60 95z" fill="#fff" opacity=".2"/><path d="M60 101C150 97 270 97 371 104L372 110C372 115 368 117 362 117H340A33 33 0 0 0 273 117H158A33 33 0 0 0 91 117H70C62 116 59 110 60 101z" fill="#000" opacity=".26"/>
+<path d="${W}" fill="#0b0d0f" stroke="#0b0d0f" stroke-width="3" stroke-linejoin="round"/><path d="${W}" fill="url(#gl)"/><path d="M118 62l26-32h20l-26 32zM206 62l18-24 9 5-14 19z" fill="#fff" opacity=".14"/>
+<path d="${d2?'M150 28h8l-3 36h-8z':'M172 28h8l1 36h-9zM103 40l5-3-6 26h-5z'}" fill="#0b0d0f"/>
+<path d="${d2?'M151 64C149 82 150 98 154 113':'M176 64C175 82 176 98 178 113M102 64C101 74 104 84 112 92'}M266 64C271 80 268 98 262 113M88 64C82 66 72 68 66 72M284 62C310 66 338 71 356 82" fill="none" stroke="#000" stroke-opacity=".42" stroke-width="1.500"/>
+<path d="M118 25C150 21.500 186 21.500 210 25.500" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.600"/><path d="M72 69C140 64 230 64 284 64" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.300"/>
+<path d="${d2?'M158 77h14':'M182 77h13M112 77h12'}" stroke="#0b0d0f" stroke-opacity=".7" stroke-width="4.500" stroke-linecap="round"/><path d="${d2?'M158 76h14':'M182 76h13M112 76h12'}" stroke="#fff" stroke-opacity=".35" stroke-width="1.200" stroke-linecap="round"/>
+<path d="M160 101H268" stroke="#0b0d0f" stroke-opacity=".55" stroke-width="4"/><path d="M247 55c5-5 14-5 17 0l1 6c-6 3-15 3-18 0z" fill="${c}" stroke="#000" stroke-opacity=".4"/>
+<path d="M334 74C348 76 360 81 366 92L348 91C340 88 335 82 334 74z" fill="#dfe8f0" stroke="#0b0d0f" stroke-opacity=".5"/><circle cx="352" cy="84.500" r="4.200" fill="#fffbe9"/><path d="M336 76l5 11" stroke="#f0952b" stroke-width="3" stroke-linecap="round"/>
+<path d="M352 100h19l1 8h-18z" fill="#0b0d0f"/><path d="M356 103h14M357 106h14" stroke="#4b535b"/><path d="M63 71l11-3c1 8-1 17-4 23l-10 1z" fill="#c81e1e"/><path d="M62 80l11-1" stroke="#ffb9a8" stroke-width="3"/><path d="M59 100l9 1v7l-8-1z" fill="#0b0d0f" opacity=".7"/>
+<path d="M${red?'112 28L96 6':'124 24L108 4'}" stroke="#0b0d0f" stroke-width="1.600"/>${wheel(124.500,114,26)}${wheel(306.500,114,26)}`})())};
 $('tk').innerHTML=Array.from({length:21},(_,i)=>{const a=(190-i*10)*Math.PI/180,q=i%5?108:103,X=n=>(160+n*Math.cos(a)).toFixed(1),Y=n=>(150-n*Math.sin(a)).toFixed(1);return`<path d="M${X(114)} ${Y(114)}L${X(q)} ${Y(q)}"/>`}).join('');
 let db,dl,smp,ctl,V=[],L=[],C=[],A=[],okV=0,okL=0,okC=0,okA=0,seg='res',ms=null,tab='sit',vid=null,open=null,fail='',undo=null,tt;
 try{vid=localStorage.getItem('mv-vid')}catch{}
@@ -241,10 +269,18 @@ const crow=c=>{const x=cst(c),n=x.p.length;return`<button class="row" data-do="c
 const box=(h,b,p='')=>b?`<h2 class="g">${h}</h2>${p?`<p class="mut">${p}</p>`:''}<div class="card">${b}</div>`:'';
 const mine=v=>C.filter(c=>c.v===v.id).map(c=>({c,x:cst(c)})).sort((a,b)=>(a.x.ld??1e9)-(b.x.ld??1e9));
 
+// Ao abrir ou trocar de carro, o ponteiro sobe do zero e o km conta até o valor.
+let visto=null,raf;
+function ponteiro(v,u){const p=x=>{$('arc').style.strokeDashoffset=100-x*100;$('ag').style.transform=`rotate(${-10+x*200}deg)`};
+  const de=+$('kmt').dataset.n||0;$('kmt').dataset.n=v.km;
+  if(tab!=='sit'||visto===v.id&&de===v.km||matchMedia('(prefers-reduced-motion:reduce)').matches){if(tab==='sit')visto=v.id;cancelAnimationFrame(raf);$('kmt').textContent=num(v.km);p(u);return}
+  const novo=visto!==v.id,a=novo?v.km*.96:de,t0=performance.now();visto=v.id;if(novo){$('top').classList.add('go');setTimeout(()=>$('top').classList.remove('go'),1300);p(0)}
+  cancelAnimationFrame(raf);const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/900)),e=1-(1-k)**3;$('kmt').textContent=num(a+(v.km-a)*e);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(t=>{p(u);f(t)});setTimeout(()=>{if(tab==='sit'&&car()===v){$('kmt').textContent=num(v.km)}},1100)}
+const entra=()=>{const e=$('v-'+tab);e.classList.remove('in');void e.offsetWidth;e.classList.add('in');clearTimeout(entra.t);entra.t=setTimeout(()=>e.classList.remove('in'),1000)};
 function render(){
   document.querySelectorAll('nav [data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   for(const t of['sit','his','det','vei'])$('v-'+t).hidden=t!==tab;
-  const v=car(),ready=okV&&okL&&okC&&okA;$('add').disabled=!v||!ready;$('cl').hidden=!v||!ready||tab!=='sit';$('car').toggleAttribute('hidden',!v||!ready||tab!=='sit');$('kmn').hidden=true;
+  const v=car(),ready=okV&&okL&&okC&&okA;$('add').disabled=!v||!ready;$('cl').hidden=!v||!ready||tab!=='sit';const fo=v&&ready&&tab==='sit'&&v.foto;$('car').toggleAttribute('hidden',!v||!ready||tab!=='sit'||!!fo);$('ft').hidden=$('esp').hidden=!fo;$('pf').hidden=!v||!ready||tab!=='sit';$('kmn').hidden=true;
   if(!ready||!v){
     $('cars').innerHTML='';$('nome').textContent='Manutenção dos veículos';
     $('sub').textContent=fail||(ready?'Cadastre o primeiro veículo para começar.':'Carregando seus dados…');
@@ -253,23 +289,23 @@ function render(){
   vid=v.id;
   $('cars').innerHTML=V.map(x=>`<button data-car="${esc(x.id)}" aria-pressed="${x===v}">${esc(x.nome)}</button>`).join('')+'<button data-do="car">Adicionar</button>';
   $('nome').textContent=v.nome;$('sub').textContent=[v.ano,v.placa,v.obs].filter(Boolean).join(' · ')||(v.tipo==='moto'?'Moto':'Carro');
-  $('car').innerHTML=draw(v);$('top').style.setProperty('--cc',CORES[v.cor]||CORES.prata);$('top').className=tab==='sit'?'':'min';$('kmt').textContent=num(v.km);
+  $('car').innerHTML=draw(v);$('top').style.setProperty('--cc',CORES[v.cor]||CORES.prata);$('top').classList.toggle('min',tab!=='sit');if(fo&&$('ft').dataset.f!==v.id+fo.length){$('ft').dataset.f=v.id+fo.length;$('ft').style.backgroundImage=`url("${/^data:image\/jpeg;base64,[\w+/=]+$/.test(fo)?fo:''}")`}
   const o={late:0,soon:1,ok:2},nx=items(v).map(t=>({t,c:calc(v,t)})).filter(x=>x.c.s in o).sort((x,y)=>o[x.c.s]-o[y.c.s]||y.c.use-x.c.use)[0];
   $('nx').textContent=nx?nx.t.n:'Sem próximo serviço';$('nxs').textContent=nx?txt(nx.c):'Informe a última vez de um item abaixo.';$('nxs').className=nx?nx.c.s:'mut';
-  $('arc').style.stroke=nx?`var(--${nx.c.s})`:'none';$('arc').style.strokeDashoffset=nx?100-nx.c.use*100:100;
+  $('arc').style.stroke=nx?`var(--${nx.c.s})`:'none';ponteiro(v,nx?nx.c.use:0);
   const n=v.kmEm?days(pd(v.kmEm),today()):0,e=est(v);
   if(n>=15){$('kmn').hidden=false;$('kmn').textContent=`Km informado há ${span(n)}.`+(e-v.km>100?` Pela sua média, hoje deve estar perto de ${num(Math.round(e/100)*100)} km.`:' Atualize para os avisos ficarem certos.')}
   ({sit,his,det,vei})[tab](v)}
 
 function sit(v){
   const a=items(v).map(t=>({t,c:calc(v,t)})),by=s=>a.filter(x=>x.c.s===s).sort((x,y)=>(y.c.use||0)-(x.c.use||0));
-  const row=({t,c})=>`<button class="row" data-do="item" data-a="${esc(t.id)}"><span class="ic">${IC[t.g]||IC.ou}</span><span class="c"><span class="t"><b>${esc(t.n)}</b><span class="${c.s}">${c.s==='none'?(c.falta?'Falta o km da última':'Informar última'):esc(txt(c))}</span></span>${c.s==='none'?'':`<span class="bar ${c.s}"><i style="width:${c.use*100}%"></i></span><small>Próxima: ${due(c)}</small>`}</span></button>`;
+  const row=({t,c})=>`<button class="row" data-do="item" data-a="${esc(t.id)}"><span class="ic" style="--k:${KG[t.g]||'#cfd8e2'}">${IC[t.g]||IC.ou}</span><span class="c"><span class="t"><b>${esc(t.n)}</b><span class="${c.s}">${c.s==='none'?(c.falta?'Falta o km da última':'Informar última'):esc(txt(c))}</span></span>${c.s==='none'?'':`<span class="bar ${c.s}"><i style="width:${c.use*100}%"></i></span><small>Próxima: ${due(c)}</small>`}</span></button>`;
   const late=by('late'),soon=by('soon'),ok=by('ok'),none=by('none');
   const todo=[...late,...soon],tr=todo.length+ok.length,cs=mine(v).filter(m=>m.x.nx);
   const ag=[...cs.map(({c,x})=>({d:x.nx.due,n:cname(c),s:x.s,t:ctx(x),z:c.valor!=null?rs(c.valor):'',b:`data-do="cta" data-e="${esc(c.id)}"`})),...ok.map(({t,c})=>({d:quando(c),n:t.n,s:'',t:txt(c),z:'',b:`data-do="item" data-a="${esc(t.id)}"`}))].filter(x=>x.d).sort((x,y)=>x.d-y.d).slice(0,6);
   const fold=(k,h,l)=>l.length?`<details class="g2" data-k="${k}" ${abre.has(k)||(k==='none'&&!tr)?'open':''}><summary>${h} (${l.length})</summary>${l.map(row).join('')}</details>`:'';
   let bk=null;try{bk=localStorage.getItem('mv-bkp')}catch{}
-  $('v-sit').innerHTML=`<div class="quick q4"><button data-do="abast">${IC.gas}Abastecer</button><button data-do="log">${IC.ou}Serviço</button><button data-do="flex">${IC.flex}Etanol ou gasolina</button><button data-do="luz">${IC.multa}Luz do painel</button></div>`
+  $('v-sit').innerHTML=`<div class="quick q4">${[['abast','gas','Abastecer','#ff9d5c'],['log','ou','Registrar serviço','#6db3ff'],['obd','obd','Scanner OBD2','#56d1bd'],['flex','flex','Etanol ou gasolina','#a9d86e'],['luz','multa','Luz do painel','#ffc648'],['conta','ipva','Conta ou multa','#c6a0ff']].map(([d,i,n,k])=>`<button style="--k:${k}" data-do="${d}"><em>${IC[i]}</em>${n}</button>`).join('')}</div>${codn(v)}`
   +(tr?`<div class="card pad"><div class="hd"><b>${ok.length} de ${tr} em dia</b><span class="mut">itens acompanhados</span></div><div class="mix" aria-hidden="true">${[['late',late],['soon',soon],['',ok]].map(([k,l])=>l.length?`<i class="${k}" style="flex:${l.length}"></i>`:'').join('')}</div><div class="leg"><span style="--k:var(--late)">${late.length} ${late.length===1?'vencido':'vencidos'}</span><span style="--k:var(--soon)">${soon.length} perto de vencer</span></div></div>`
     :'<div class="empty"><h2>Comece pelo que você lembra</h2><p>Toque em um item abaixo e diga quando foi a última vez. A partir daí o app calcula a próxima.</p></div>')
   +(todo.length?box('Para fazer',todo.map(row).join(''))+'<div class="acts"><button class="btn" data-do="oficina">Enviar lista para a oficina</button></div>':'')
@@ -334,12 +370,158 @@ function vei(v){
   const r=rate(v),it=items(v);
   $('v-vei').innerHTML=`<div class="card" style="padding-top:16px"><dl><div><dt>Média rodada</dt><dd>${r?num(r)+' km por mês':'Ainda sem dados'}</dd></div><div><dt>Serviços registrados</dt><dd>${logs(v).length}</dd></div></dl></div>
   <div class="acts"><button class="btn" data-do="ficha">Ficha para venda</button><button class="btn alt" data-do="car" data-e="${esc(v.id)}">Editar veículo</button></div>
+  <h2 class="g">Scanner OBD2</h2><p class="mut">Lê os códigos de falha e mostra o motor ao vivo, por Bluetooth.</p><div class="card pad">${(v.scan||[]).length?`<dl>${v.scan.slice(-4).reverse().map(x=>`<div><dt>${br(x.d)}</dt><dd>${x.limpo?'Códigos apagados: ':''}${esc([...x.c,...x.p].join(', '))||'Sem falhas'}</dd></div>`).join('')}</dl>`:'<p class="mut">Nenhuma leitura ainda.</p>'}<button class="btn alt" style="width:100%;margin-top:14px" data-do="obd">Abrir scanner</button></div>
   <h2 class="g">Dados rápidos</h2><p class="mut">Para ter na mão no posto, na loja de peças ou na estrada.</p><div class="card pad"><dl>${ESP.map(([k,n])=>`<div><dt>${n}</dt><dd>${v.esp?.[k]?esc(v.esp[k]):'<span class="mut">Não informado</span>'}</dd></div>`).join('')}</dl><button class="btn alt" style="width:100%;margin-top:14px" data-do="esp">Preencher</button></div>
   <h2 class="g">Histórico</h2><div class="acts"><button class="btn alt" data-do="copy">Copiar</button>${dl?'<button class="btn alt" data-do="csv">Baixar planilha</button>':''}</div>
   <h2 class="g">Backup</h2><p class="mut">Os dados ficam só neste celular. Guarde uma cópia de vez em quando.</p><div class="acts"><button class="btn alt" data-do="bkp">Fazer backup</button><button class="btn alt" data-do="rest">Restaurar backup</button></div>
   <h2 class="g">Intervalos</h2><p class="mut">${v.fonte?esc(v.fonte):'São valores comuns, para começar. Confira no manual do veículo e toque para ajustar.'}</p>
   ${Object.entries(G).map(([k,n])=>{const l=it.filter(t=>t.g===k);return l.length?`<h3 class="mut" style="margin:20px 0 0;font-size:17px">${n}</h3><div class="card">`+l.map(t=>`<button class="row" data-do="plan" data-a="${esc(t.id)}"><span class="c t"><b>${esc(t.n)}</b><span>${inter(t)}</span></span></button>`).join('')+'</div>':''}).join('')}
   <div class="acts"><button class="btn alt" data-do="plan">Adicionar item</button></div>`}
+
+/* ---------- scanner OBD2 (ELM327) ---------- */
+// código: descrição | causas comuns. Só códigos genéricos do padrão; os P1xxx são de cada montadora.
+const DTC=Object.fromEntries(`P0100 Sensor de fluxo de ar com falha|sensor sujo, conector ou fiação
+P0105 Sensor de pressão do coletor (MAP) com falha|sensor, mangueira ou conector
+P0106 Sinal do sensor MAP fora do esperado|entrada falsa de ar, mangueira ou sensor
+P0107 Sinal do sensor MAP baixo|sensor, conector ou fiação
+P0108 Sinal do sensor MAP alto|mangueira solta, sensor ou fiação
+P0110 Sensor de temperatura do ar com falha|sensor ou conector
+P0112 Sinal da temperatura do ar baixo|sensor em curto ou fiação
+P0113 Sinal da temperatura do ar alto|sensor desligado ou fio partido
+P0115 Sensor de temperatura da água com falha|sensor ou conector
+P0116 Temperatura da água fora do esperado|sensor ou válvula termostática
+P0117 Sinal da temperatura da água baixo|sensor em curto ou fiação
+P0118 Sinal da temperatura da água alto|sensor desligado ou fio partido
+P0120 Sensor da borboleta (TPS) com falha|sensor, conector ou corpo de borboleta
+P0121 Sinal da borboleta fora do esperado|corpo de borboleta sujo ou sensor
+P0122 Sinal da borboleta baixo|sensor ou fiação
+P0123 Sinal da borboleta alto|sensor ou fiação
+P0125 Motor demora para esquentar|válvula termostática ou sensor
+P0128 Água abaixo da temperatura normal|válvula termostática aberta
+P0130 Sonda lambda com falha|sonda, conector ou fiação
+P0131 Sinal da sonda lambda baixo|entrada falsa de ar, sonda ou fiação
+P0132 Sinal da sonda lambda alto|mistura rica, sonda ou fiação
+P0133 Sonda lambda lenta|sonda gasta
+P0134 Sonda lambda sem atividade|sonda queimada ou desligada
+P0135 Aquecedor da sonda lambda com falha|sonda, fusível ou fiação
+P0136 Segunda sonda lambda com falha|sonda depois do catalisador ou fiação
+P0140 Segunda sonda lambda sem atividade|sonda ou fiação
+P0141 Aquecedor da segunda sonda com falha|sonda, fusível ou fiação
+P0170 Ajuste de combustível com falha|entrada falsa de ar, bicos ou pressão de combustível
+P0171 Mistura pobre: pouco combustível para o ar|entrada falsa de ar, filtro ou bomba de combustível, bico sujo
+P0172 Mistura rica: combustível demais|bico pingando, pressão alta ou sonda lambda
+P0201 Bico injetor 1 com falha elétrica|bico, conector ou fiação
+P0202 Bico injetor 2 com falha elétrica|bico, conector ou fiação
+P0203 Bico injetor 3 com falha elétrica|bico, conector ou fiação
+P0204 Bico injetor 4 com falha elétrica|bico, conector ou fiação
+P0217 Motor superaquecido|falta de água, ventoinha, bomba d'água ou válvula termostática
+P0230 Circuito da bomba de combustível com falha|relé, fusível ou bomba
+P0300 Falha de ignição em vários cilindros|velas, cabos, bobina ou combustível ruim
+P0301 Falha de ignição no cilindro 1|vela, cabo, bobina ou bico do cilindro
+P0302 Falha de ignição no cilindro 2|vela, cabo, bobina ou bico do cilindro
+P0303 Falha de ignição no cilindro 3|vela, cabo, bobina ou bico do cilindro
+P0304 Falha de ignição no cilindro 4|vela, cabo, bobina ou bico do cilindro
+P0325 Sensor de detonação com falha|sensor, aperto ou fiação
+P0327 Sinal do sensor de detonação baixo|sensor ou fiação
+P0335 Sensor de rotação com falha|sensor, roda fônica ou fiação
+P0336 Sinal do sensor de rotação irregular|sensor, roda fônica ou folga
+P0340 Sensor de fase com falha|sensor ou fiação
+P0351 Bobina de ignição 1 com falha|bobina ou fiação
+P0352 Bobina de ignição 2 com falha|bobina ou fiação
+P0400 Recirculação de gases (EGR) com falha|válvula EGR suja ou travada
+P0403 Circuito da válvula EGR com falha|válvula ou fiação
+P0420 Catalisador com eficiência baixa|catalisador gasto, sonda ou vazamento no escapamento
+P0440 Sistema de vapores do tanque com falha|tampa do tanque, mangueira ou válvula do cânister
+P0443 Válvula do cânister com falha elétrica|válvula, conector ou fiação
+P0460 Sensor do nível de combustível com falha|boia ou fiação
+P0480 Circuito da ventoinha com falha|relé, fusível ou ventoinha
+P0500 Sensor de velocidade com falha|sensor ou fiação
+P0505 Marcha lenta com falha|corpo de borboleta sujo ou atuador
+P0506 Marcha lenta baixa demais|corpo de borboleta sujo ou atuador
+P0507 Marcha lenta alta demais|entrada falsa de ar ou atuador
+P0560 Tensão do sistema fora do normal|bateria, alternador ou aterramento
+P0562 Tensão do sistema baixa|alternador, bateria ou correia
+P0563 Tensão do sistema alta|regulador do alternador
+P0601 Falha na memória da central|central eletrônica
+P0606 Falha no processador da central|central eletrônica
+P0650 Circuito da luz de injeção com falha|lâmpada ou fiação`.split('\n').map(l=>{const[a,b]=l.split('|');return[a.slice(0,5),[a.slice(6),b]]}));
+const dtc=c=>DTC[c]||[c[0]==='P'?(/^P[13]/.test(c)?'Código próprio da montadora':{'0':'Falha no motor','1':'Falha na medição de ar ou combustível','2':'Falha na injeção','3':'Falha na ignição','4':'Falha no controle de emissões','5':'Falha na marcha lenta ou velocidade','6':'Falha na central eletrônica','7':'Falha no câmbio','8':'Falha no câmbio'}[c[2]]||'Falha no motor'):{C:'Falha no chassi (freio, ABS ou direção)',B:'Falha na carroceria (airbag, painel ou conforto)',U:'Falha de comunicação entre as centrais'}[c[0]],''];
+// Códigos da última leitura do veículo, se ela não foi apagada depois.
+const codv=v=>{const x=(v.scan||[]).at(-1);return x&&!x.limpo?[...x.c,...x.p]:[]};
+const codn=v=>{const k=codv(v);return k.length?`<button class="card pad row" data-do="obd" style="align-items:flex-start"><span class="ic" style="--k:var(--late)">${IC.obd}</span><span class="c"><b>${pl(k.length,'código','códigos')} no scanner</b><small>${k.slice(0,3).map(x=>esc(x+': '+dtc(x)[0])).join('<br>')}<br>Leitura de ${br(v.scan.at(-1).d)}</small></span></button>`:''};
+const OB=(()=>{
+  let io=null,buf='',wait=null,can=false,sup=new Set,on=false,busy='',laco=0,demo=false,alvo=null,lock=null,gen=0;
+  const dorme=t=>new Promise(r=>setTimeout(r,t)),el=()=>$('ob');
+  const erro=m=>Object.assign(new Error(m),{pt:m});
+  // O ELM327 termina toda resposta com ">".
+  const feed=t=>{buf+=t;const i=buf.indexOf('>');if(i>=0&&wait){const w=wait;wait=null;const x=buf.slice(0,i);buf='';clearTimeout(w.t);w.ok(x)}};
+  let fila=Promise.resolve();
+  const cmd=(c,ms=5000)=>{const g=()=>new Promise((ok,no)=>{if(!io)return no(erro('O scanner foi desconectado.'));buf='';wait={ok,no,t:setTimeout(()=>{wait=null;no(erro('O scanner parou de responder.'))},ms)};Promise.resolve(io.send(c+'\r')).catch(()=>{if(wait){clearTimeout(wait.t);wait=null}no(erro('Não consegui falar com o scanner.'))})});const p=fila.then(g,g);fila=p.catch(()=>{});return p};
+  // Junta respostas de várias linhas (0:, 1:, ...) e devolve as mensagens em hexadecimal.
+  function msgs(x){const l=x.toUpperCase().split(/[\r\n]+/).map(a=>a.replace(/\s/g,'').replace(/^SEARCHING\.*/,'').replace(/^BUSINIT:?\.*(OK)?/,'')).filter(Boolean);
+    const m=l.filter(a=>/^[0-9A-F]:/.test(a)),n=l.find(a=>/^[0-9A-F]{3}$/.test(a)),o=l.filter(a=>/^([0-9A-F]{2})+$/.test(a));
+    if(m.length)o.push(m.map(a=>a.slice(2)).join('').slice(0,n?parseInt(n,16)*2:undefined));return o}
+  const by=h=>h.match(/../g).map(b=>parseInt(b,16));
+  async function pid(p){const m=msgs(await cmd('01'+p)).find(a=>a.startsWith('41'+p));return m?by(m.slice(4)):null}
+  function cods(x,md){const o=[];for(const m of msgs(x)){if(!m.startsWith(md))continue;const h=m.slice(can?4:2);for(let i=0;i+4<=h.length;i+=4){const q=h.slice(i,i+4),n=parseInt(q[0],16);if(q!=='0000')o.push('PCBU'[n>>2]+(n&3)+q.slice(1))}}return[...new Set(o)]}
+  async function serial(){const p=await navigator.serial.requestPort();await p.open({baudRate:38400});const w=p.writable.getWriter(),rd=p.readable.getReader(),e=new TextEncoder,d=new TextDecoder;
+    const o={send:t=>w.write(e.encode(t)),fim:async()=>{try{await rd.cancel()}catch{}try{rd.releaseLock();w.releaseLock();await p.close()}catch{}}};
+    (async()=>{try{for(;;){const{value,done}=await rd.read();if(done)break;feed(d.decode(value))}}catch{}if(io===o)caiu()})();return o}
+  const SV16=[0xfff0,0xffe0,0x18f0,0xffe5,0xfee7,'e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455','6e400001-b5a3-f393-e0a9-e50e24dcca9e'];
+  async function ble(){const dv=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SV16}),sv=await dv.gatt.connect();
+    try{for(const s of await sv.getPrimaryServices()){const cs=await s.getCharacteristics(),n=cs.find(c=>c.properties.notify||c.properties.indicate),w=cs.find(c=>c.properties.writeWithoutResponse)||cs.find(c=>c.properties.write);if(!n||!w)continue;
+      const e=new TextEncoder,d=new TextDecoder;await n.startNotifications();n.addEventListener('characteristicvaluechanged',x=>feed(d.decode(x.target.value)));
+      const o={send:async t=>{const b=e.encode(t);for(let i=0;i<b.length;i+=20){const k=b.slice(i,i+20);w.properties.writeWithoutResponse?await w.writeValueWithoutResponse(k):await w.writeValueWithResponse(k)}},fim:async()=>dv.gatt.disconnect()};
+      dv.addEventListener('gattserverdisconnected',()=>{if(io===o)caiu()});return o}}catch(x){dv.gatt.disconnect();throw x}
+    dv.gatt.disconnect();throw erro('Esse aparelho Bluetooth não parece ser um scanner ELM327.')}
+  // Demonstração: um ELM327 de mentira, com respostas no formato real.
+  function falso(){let t=0,k=['0171','0301'];const h=(n,z=2)=>Math.round(n).toString(16).toUpperCase().padStart(z,'0');return{fim:async()=>{},send:async c=>{c=c.trim();t++;const rpm=880+Math.sin(t/9)*60+(t%60>38?1500:0);
+    const r={'0100':'SEARCHING...\r4100183B8013','0120':'412000020001','0140':'414040000000','0101':`4101${k.length?'82':'00'}076500`,'010C':'410C'+h(rpm*4,4),'010D':'410D00','0105':'4105'+h(40+Math.min(92,60+t/3)),'0104':'4104'+h(60+Math.sin(t/5)*12),'0111':'4111'+h(rpm>1500?70:38),'012F':'412F8C','0142':'4142'+h((13.9+Math.sin(t/7)*.15)*1000,4),'03':k.length?'43'+h(k.length)+k.join(''):'4300','07':'4700','04':'44',ATDPN:'A6',ATRV:'13.9V'}[c]||(c.startsWith('AT')?'OK':'NO DATA');if(c==='04')k=[];setTimeout(()=>feed(r+'\r\r>'),c==='0100'?600:45)}}}
+  function caiu(){if(wait){clearTimeout(wait.t);const w=wait;wait=null;w.no(erro('O scanner foi desconectado.'))}sair();tela('O scanner foi desconectado.')}
+  function sair(){gen++;laco++;on=false;busy='';const o=io;io=null;demo=false;try{o?.fim().catch(()=>{})}catch{}lock?.release?.().catch(()=>{});lock=null}
+  const FALHA={NotFoundError:'Nenhum scanner foi escolhido.',NotAllowedError:'O Chrome não teve permissão para usar o Bluetooth.',SecurityError:'O Bluetooth está bloqueado neste lugar. Abra o app instalado no celular.',NetworkError:'Não consegui conectar. Veja se o scanner está no carro, com a chave ligada, e se nenhum outro app está usando ele.',InvalidStateError:'O scanner já está em uso. Feche os outros apps e tente de novo.'};
+  const msg=x=>x?.pt||FALHA[x?.name]||'Não consegui conectar. Tire o scanner, coloque de novo e tente outra vez.';
+  async function conecta(k){const g0=gen;let o=null;const v=car();
+    try{busy='Escolha o scanner na lista…';tela();o=k==='demo'?falso():k==='ble'?await ble():await serial();
+      if(gen!==g0||!el()){o.fim().catch(()=>{});return}io=o;demo=k==='demo';alvo=v.id;busy='Conversando com o carro… pode levar até 20 segundos.';tela();
+      await cmd('ATZ',4000).catch(()=>{});for(const c of['ATE0','ATL0','ATS0','ATH0','ATSP0'])await cmd(c);
+      const a=msgs(await cmd('0100',20000)).find(x=>x.startsWith('4100'));if(!a)throw erro('O scanner conectou, mas o carro não respondeu. Ligue a chave até acender o painel. Se já estava ligada, este carro pode não ter OBD2.');
+      sup=new Set;const marca=(b,h)=>by(h).forEach((n,i)=>{for(let z=0;z<8;z++)if(n&128>>z)sup.add(b+i*8+z+1)});marca(0,a.slice(4,12));
+      for(const[b,c]of[[32,'20'],[64,'40']])if(sup.has(b)){const m=msgs(await cmd('01'+c)).find(x=>x.startsWith('41'+c));if(m)marca(b,m.slice(4,12))}
+      can=/^A?[6-9A-C]$/.test((await cmd('ATDPN')).replace(/[\s]/g,'').toUpperCase());
+      if(gen!==g0)return;on=true;busy='';try{lock=await navigator.wakeLock?.request('screen')}catch{}vivo()
+    }catch(x){if(gen!==g0)return;sair();tela(msg(x))}}
+  const barra=(p,c='')=>`<span class="bar ${c}"><i style="width:${Math.max(2,Math.min(100,p))}%"></i></span>`;
+  const topo=()=>`${demo?'<p class="soon">Demonstração: estes números são inventados.</p>':''}<div class="seg" style="grid-template-columns:1fr 1fr;background:var(--bg);margin:0"><button data-do="ovivo" aria-pressed="${busy==='v'}">Ao vivo</button><button data-do="oler" aria-pressed="${busy==='c'}">Falhas</button></div>`;
+  const pe='<button class="btn alt" data-do="osai">Desconectar</button>';
+  async function vivo(){if(!on)return;const eu=++laco;busy='v';el().innerHTML=topo()+'<div class="live" id="lv"></div><p class="mut" style="font-size:14.5px">Use com o carro parado, ou deixe outra pessoa olhar.</p>'+pe;const d={};
+    const L=[[12,'0C','rpm',b=>(b[0]*256+b[1])/4],[13,'0D','vel',b=>b[0]],[5,'05','agua',b=>b[0]-40],[66,'42','volt',b=>(b[0]*256+b[1])/1000],[4,'04','carga',b=>b[0]/2.55],[47,'2F','tanque',b=>b[0]/2.55]].filter(x=>sup.has(x[0]));let n=0;
+    try{while(eu===laco&&on){for(const[,p,k,f]of L){if(n%6&&/agua|volt|tanque/.test(k))continue;const b=await pid(p);if(eu!==laco)return;if(b)d[k]=f(b);pinta(d)}
+      if(!sup.has(66)&&n%6===0){const t=parseFloat((await cmd('ATRV')).replace(/[^\d.]/g,''));if(eu!==laco)return;if(t)d.volt=t;pinta(d)}n++;await dorme(60)}}catch(x){if(eu===laco){sair();tela(msg(x))}}}
+  function pinta(d){const e=$('lv');if(!e)return;const T=[],z=(n,v,u,p,c,t)=>T.push(`<div><span class="mut">${n}</span><b>${v}<small>${u}</small></b>${barra(p,c)}<span class="${c}" style="font-size:14px">${t||'&nbsp;'}</span></div>`);
+    if(d.rpm!=null)z('Rotação',num(d.rpm),'rpm',d.rpm/65,'',d.rpm<100?'Motor desligado':'');if(d.vel!=null)z('Velocidade',num(d.vel),'km/h',d.vel/1.8,'');
+    if(d.agua!=null){const c=d.agua>112?'late':d.agua>105?'soon':'';z('Água do motor',num(d.agua),'°C',d.agua/1.2,c,c==='late'?'Muito quente: desligue':c?'Mais quente que o normal':d.agua<70?'Ainda frio':'Normal')}
+    if(d.volt!=null){const li=d.rpm>400,c=li?(d.volt<13||d.volt>15.2?'soon':''):d.volt<12?'soon':'';z('Bateria',n1(d.volt),'V',(d.volt-9)*15,c,li?(d.volt<13?'Carga baixa':d.volt>15.2?'Carga alta demais':'Carregando'):d.volt<12?'Bateria fraca':'Motor desligado')}
+    if(d.carga!=null)z('Esforço do motor',num(d.carga),'%',d.carga,'');if(d.tanque!=null)z('Tanque',num(d.tanque),'%',d.tanque,'');e.innerHTML=T.join('')}
+  async function codigos(){if(!on)return;laco++;busy='c';el().innerHTML=topo()+'<p role="status" class="mut">Lendo os códigos…</p>'+pe;
+    try{const g=laco,m=await pid('01'),a=cods(await cmd('03',9000),'43'),p=cods(await cmd('07',9000).catch(()=>''),'47').filter(x=>!a.includes(x));if(g!==laco||!on)return;const mil=!!(m&&m[0]&128);
+      if(!demo)await guarda({c:a,p,mil});mostra(a,p,mil)}catch(x){if(on){sair();tela(msg(x))}}}
+  async function guarda(o){const v=V.find(x=>x.id===alvo);if(v)await vd(alvo).update({scan:[...(v.scan||[]),{d:iso(today()),c:[],p:[],...o}].slice(-12)}).catch(()=>toast('Não foi possível guardar a leitura.'))}
+  let ult=[];
+  function mostra(a,p,mil,feito){ult=a;if(!el())return;const c=(x,t)=>{const[n,q]=dtc(x);return`<div class="cod"><b>${esc(x)}</b><span class="${t?'soon':'late'}">${t?'pendente':'confirmado'}</span><p><b>${esc(n)}</b></p>${q?`<p class="mut">Causas comuns: ${esc(q)}.</p>`:''}</div>`};
+    el().innerHTML=topo()+(feito?'<p>Códigos apagados. Se o defeito continuar, eles voltam.</p>':'')+(a.length||p.length?`<p>${mil?'A luz da injeção está acesa. ':''}O código aponta o circuito com problema, não a peça certa para trocar.</p>${a.map(x=>c(x)).join('')}${p.map(x=>c(x,1)).join('')}`:`<div class="cod"><p style="margin:0"><b style="font-size:22px">Nenhuma falha</b></p><p class="mut">A central do motor não tem códigos guardados.${mil?' Mas ela informa que a luz da injeção está acesa.':''}</p></div>`)
+    +(a.length||mil?'<div><p class="mut" style="margin-bottom:10px">Apagar só desliga a luz, não conserta. Mostre os códigos ao mecânico antes. Faça com a chave ligada e o motor desligado.</p><button class="btn bad" style="width:100%" data-do="olimpa">Apagar códigos</button></div>':'')+pe}
+  async function limpa(){if(!on)return;const eu=++laco;try{const r=await pid('0C');if(r&&(r[0]*256+r[1])/4>100&&!demo){toast('Desligue o motor e deixe só a chave ligada.');const b=el().querySelector('[data-do=olimpa]');delete b.dataset.sure;b.textContent='Apagar códigos';return}
+      const ok=msgs(await cmd('04',9000)).some(x=>x.startsWith('44'));if(eu!==laco)return;if(!ok){toast('O carro não aceitou apagar os códigos.');return codigos()}
+      if(!demo)await guarda({c:ult,limpo:true});await dorme(800);const m=await pid('01'),a=cods(await cmd('03',9000),'43');if(eu!==laco)return;if(a.length&&!demo)await guarda({c:a,mil:!!(m&&m[0]&128)});mostra(a,[],!!(m&&m[0]&128),1)}catch(x){if(on){sair();tela(msg(x))}}}
+  function tela(m=''){const e=el();if(!e)return;const v=car(),S='serial'in navigator,B='bluetooth'in navigator,ano=+v.ano||0;
+    if(busy){e.innerHTML=`<p role="status">${busy}</p>`;return}
+    e.innerHTML=(m?`<p class="err">${esc(m)}</p>`:'')+(ano&&ano<1996?`<p class="soon">O ${esc(v.nome)} ${ano} é de antes do OBD2. O conector dele é outro, então este scanner não deve funcionar nele.</p>`:ano&&ano<2010?`<p class="soon">Carro brasileiro de antes de 2010 pode não ter OBD2 completo. Vale testar.</p>`:'')
+    +`<ol style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Encaixe o scanner no conector OBD2, normalmente embaixo do painel, do lado do motorista.</li><li>Ligue a chave até acender o painel.</li><li>No Bluetooth do celular, pareie o scanner. A senha costuma ser 1234 ou 0000.</li><li>Volte aqui e conecte.</li></ol>`
+    +(S?`<button class="btn" data-do="ocon" data-a="serial">Conectar scanner comum</button>`:'')+(B?`<button class="btn ${S?'alt':''}" data-do="ocon" data-a="ble">Conectar scanner BLE (4.0)</button>`:'')
+    +(S||B?`<p class="mut" style="font-size:14.5px">${S&&B?'Não sabe qual é o seu? Tente o comum primeiro. ':''}Scanner só de Wi-Fi não funciona aqui.${S?'':' Para usar scanner Bluetooth comum, atualize o Chrome.'}</p>`:'<p class="err">Este navegador não conecta em scanner. Use o app pelo Chrome atualizado, em um celular Android.</p>')
+    +'<button class="btn alt" data-do="ocon" data-a="demo">Ver demonstração</button>'}
+  return{conecta,codigos,vivo,limpa,sair,tela,_t:{msgs,cods:(x,m,c)=>{can=c;return cods(x,m)}}}})();
 
 /* ---------- janelas ---------- */
 const head=t=>`<header><h2>${esc(t)}</h2><button type="button" class="x" data-do="close">Fechar</button></header>`;
@@ -367,6 +549,8 @@ abast({e}){const v=car(),x=e&&A.find(a=>a.id===e);if(e&&!x)return'';const u=cons
   ${F('f-posto','Posto (opcional)',x?.posto,'maxlength="60"')}${end('Salvar abastecimento',x&&'Excluir abastecimento')}</form>`},
 flex(){return`<div class="in">${head('Etanol ou gasolina')}<p class="mut">Só vale para carro flex. Digite os preços do posto.</p><div class="two">${F('f-et','Etanol (R$)','','inputmode="decimal" autocomplete="off"')}${F('f-ga','Gasolina (R$)','','inputmode="decimal" autocomplete="off"')}</div><p id="fx" role="status" style="background:var(--bg);border-radius:16px;padding:16px">${flexR()}</p></div>`},
 luz(){return`<div class="in">${head('Luz acesa no painel')}<p class="mut">Vermelha é problema sério: veja abaixo se precisa parar. Amarela é atenção: leve para ver. É uma orientação geral; o manual do carro tem o desenho exato.</p>${LUZ.map(([c,n,p,t])=>`<div style="display:flex;gap:14px"><span class="ic ${c==='v'?'late':'soon'}" style="display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--bg);flex:none">${P(p)}</span><div><b>${n}</b> <span class="${c==='v'?'late':'soon'}">${c==='v'?'vermelha':'amarela'}</span><p style="font-size:15px">${t}</p></div></div>`).join('')}</div>`},
+foto(){return`<div class="in">${head('Foto do veículo')}<button class="btn" data-do="fnova">Escolher outra foto</button><button class="btn alt" data-do="ftira">Voltar para o desenho</button></div>`},
+obd(){setTimeout(()=>OB.tela());return`<div class="in">${head('Scanner OBD2')}<div id="ob" class="sub"></div></div>`},
 esp(){const e=car().esp||{};return`<form>${head('Dados rápidos')}<p class="mut">A calibragem e o óleo certos estão no manual ou na etiqueta da porta.</p>${area('f-oleo','Óleo do motor',e.oleo,'Viscosidade e marca')}${area('f-cal','Calibragem dos pneus',e.cal,'Dianteiros e traseiros')}${area('f-pneu','Medida dos pneus',e.pneu,'Está na lateral do pneu')}${area('f-bat','Bateria',e.bat,'Amperagem e data da compra')}${area('f-seg','Telefone do seguro',e.seg,'Assistência 24 horas')}${end('Salvar dados')}</form>`},
 ficha(){const v=car(),l=logs(v);return`<div class="in">${head('Ficha para venda')}<p>Junta os dados do ${esc(v.nome)} e ${l.length===1?'o serviço registrado':`os ${l.length} serviços registrados`} para mostrar ao comprador. A placa não aparece.</p><label style="display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600"><input type="checkbox" id="f-vl" style="width:24px;height:24px;flex:none">Mostrar quanto custou cada serviço</label><button class="btn" data-do="pdf">Imprimir ou salvar em PDF</button><button class="btn alt" data-do="env">Enviar como texto</button></div>`},
 rest(){return`<form>${head('Restaurar backup')}<p>Escolha o arquivo de backup. Ele <b>substitui</b> todos os dados que estão neste celular.</p><label class="f">Arquivo<input id="f-bk" type="file" accept=".json,application/json" required></label>${end('Restaurar')}</form>`},
@@ -415,7 +599,7 @@ car({e,t}){const v=e&&V.find(x=>x.id===e),p=v||MODELOS[t];if(e&&!v)return'';
   ${F('f-mes','Km rodados por mês (opcional)',v?.kmMes?num(v.kmMes):'',N,'Ajuda a prever a próxima data. Depois o app calcula sozinho.')}<fieldset><legend>Cor</legend><div class="chips">${Object.entries(CORES).map(([k,h])=>`<label><input type="radio" name="cor" id="cor-${k}" value="${k}" aria-label="${k}" ${(v?.cor||'prata')===k?'checked':''}><span class="cor" style="--c:${h};background:${h}"></span></label>`).join('')}</div></fieldset>${F('f-obs','Observação',v?.obs)}${end('Salvar veículo',v&&'Excluir veículo e todos os registros')}</form>`}};
 function show(k,a={}){const h=D[k](a);if(!h)return;open={k,a};$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function close(){ctl?.abort();open=null;if($('dlg').open)$('dlg').close();$('dlg').innerHTML=''}
-$('dlg').addEventListener('close',()=>{ctl?.abort();open=null});
+$('dlg').addEventListener('close',()=>{OB.sair();ctl?.abort();open=null});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))close()});
 const err=m=>{const p=$('err');if(p){p.hidden=!m;p.textContent=m;if(m)p.scrollIntoView({block:'nearest'})}else if(m)toast(m)};
 function toast(m,u){clearTimeout(tt);undo=u||null;$('toast').firstElementChild.textContent=m;$('toast').lastElementChild.hidden=!u;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,u?8000:3500)}
@@ -494,11 +678,20 @@ const lines=v=>logs(v).map(l=>[br(l.data),l.km!=null?num(l.km)+' km':'',[...(l.i
 async function mandar(t,ok){if(navigator.share)try{await navigator.share({text:t});return}catch(x){if(x?.name==='AbortError')return}
   try{await navigator.clipboard.writeText(t);toast(ok)}catch{toast('Não foi possível enviar.')}}
 const nomes=l=>[...(l.itens||[]).map(x=>x.n),l.outro].filter(Boolean).join(', ');
+async function porFoto(f){const v=car();if(!f||!v)return;
+  try{const u=URL.createObjectURL(f),im=new Image;im.src=u;await im.decode();const e=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*e;c.height=im.height*e;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    await vd(v.id).update({foto:c.toDataURL('image/jpeg',.78)});visto=null;close();render();toast('Foto salva')}catch(x){toast(x?.code?why(x):'Não consegui abrir essa imagem.')}}
+$('f-foto').addEventListener('change',e=>{porFoto(e.target.files[0]);e.target.value=''});
 const ACT={close,
-oficina(){const v=car(),a=items(v).map(t=>({t,c:calc(v,t)})).filter(x=>x.c.s==='late'||x.c.s==='soon').sort((x,y)=>y.c.use-x.c.use);
-  mandar([`${[v.nome,v.ano].filter(Boolean).join(' ')}, ${num(v.km)} km`,'Preciso de orçamento para:',...a.map(x=>'- '+x.t.n)].join('\n'),'Lista copiada. É só colar na conversa.')},
+foto(){car().foto?show('foto'):$('f-foto').click()},
+fnova(){$('f-foto').click()},
+async ftira(){await vd(car().id).update({foto:''});visto=null;close();render();toast('Foto removida')},
+ocon(b){OB.conecta(b.dataset.a)},oler(){OB.codigos()},ovivo(){OB.vivo()},osai(){OB.sair();OB.tela()},
+olimpa(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Toque de novo para apagar';return}OB.limpa()},
+oficina(){const v=car(),a=items(v).map(t=>({t,c:calc(v,t)})).filter(x=>x.c.s==='late'||x.c.s==='soon').sort((x,y)=>y.c.use-x.c.use),k=codv(v);
+  mandar([`${[v.nome,v.ano].filter(Boolean).join(' ')}, ${num(v.km)} km`,'Preciso de orçamento para:',...a.map(x=>'- '+x.t.n),...k.map(x=>`- Verificar código ${x}: ${dtc(x)[0]}`)].join('\n'),'Lista copiada. É só colar na conversa.')},
 env(){const v=car(),vl=$('f-vl').checked;mandar([[v.nome,v.ano].filter(Boolean).join(' '),num(v.km)+' km',v.obs,'','Histórico de manutenção:',...logs(v).map(l=>'- '+[br(l.data),l.km!=null?num(l.km)+' km':'',nomes(l),vl&&l.valor!=null?rs(l.valor):''].filter(Boolean).join(', '))].filter((x,i)=>x||i===3).join('\n'),'Ficha copiada. É só colar na conversa.')},
-pdf(){const v=car(),vl=$('f-vl').checked,l=logs(v);$('print').innerHTML=`<h1>${esc([v.nome,v.ano].filter(Boolean).join(' '))}</h1><p>${esc([num(v.km)+' km',v.obs].filter(Boolean).join(' · '))}<br>Histórico de manutenção informado pelo dono, em ${br(iso(today()))}</p><table><tr><th>Data</th><th>Km</th><th>Serviço</th>${vl?'<th>Valor</th>':''}</tr>${l.map(x=>`<tr><td>${br(x.data)}</td><td>${x.km!=null?num(x.km):''}</td><td>${esc(nomes(x))}${x.local?'<br>'+esc(x.local):''}</td>${vl?`<td>${x.valor!=null?rs(x.valor):''}</td>`:''}</tr>`).join('')}</table>`;window.print()},
+pdf(){const v=car(),vl=$('f-vl').checked,l=logs(v);$('print').innerHTML=`${v.foto?`<img src="${esc(v.foto)}" alt="" style="max-width:100%;max-height:90mm;border-radius:8px">`:''}<h1>${esc([v.nome,v.ano].filter(Boolean).join(' '))}</h1><p>${esc([num(v.km)+' km',v.obs].filter(Boolean).join(' · '))}<br>Histórico de manutenção informado pelo dono, em ${br(iso(today()))}</p><table><tr><th>Data</th><th>Km</th><th>Serviço</th>${vl?'<th>Valor</th>':''}</tr>${l.map(x=>`<tr><td>${br(x.data)}</td><td>${x.km!=null?num(x.km):''}</td><td>${esc(nomes(x))}${x.local?'<br>'+esc(x.local):''}</td>${vl?`<td>${x.valor!=null?rs(x.valor):''}</td>`:''}</tr>`).join('')}</table>`;const im=$('print').querySelector('img');(im?im.decode().catch(()=>{}):Promise.resolve()).then(()=>window.print())},
 bkp(){baixar('backup-carros-'+iso(today())+'.json',backup.tirar(),'application/json');try{localStorage.setItem('mv-bkp',iso(today()))}catch{}render();toast('Backup salvo em Downloads')},
 add(){tab==='det'?show('conta',{}):show('novo')},
 sp(b){$('f-venc').value=b.dataset.a;if(!val('f-desc'))$('f-desc').value='IPVA 2027'},
@@ -509,7 +702,7 @@ async csv(){const v=car(),c=x=>'"'+String(x).replace(/"/g,'""')+'"',t='\ufeff'+[
   try{await dl.save({filename:'historico-manutencao.csv',data:t})}catch{toast('A planilha não foi baixada.')}},
 del(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Toque de novo para confirmar';return}run(DEL[open.k],b)}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.tab){tab=d.tab;render();scrollTo(0,0)}else if(d.seg){seg=d.seg;render()}else if(d.ms){ms=d.ms;render()}else if(d.car){pick(d.car);render()}
+  if(d.tab){tab=d.tab;if(tab!=='sit')visto=null;render();entra();scrollTo(0,0)}else if(d.seg){seg=d.seg;render();entra()}else if(d.ms){ms=d.ms;render()}else if(d.car){pick(d.car);render();entra()}
   else if(d.do)ACT[d.do]?ACT[d.do](b):D[d.do]&&show(d.do,{a:d.a,e:d.e,t:d.t})});
 $('dlg').addEventListener('change',e=>{if(e.target.id==='f-ct')for(const k of['ipva','multa'])$('b-'+k).hidden=e.target.value!==k});
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open?abre.add(k):abre.delete(k)},true);

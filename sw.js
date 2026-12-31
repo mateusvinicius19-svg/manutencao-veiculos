@@ -1,5 +1,5 @@
 // Abre sem internet: tenta a rede e, se falhar, usa a cópia guardada. As fontes vêm primeiro da cópia.
-const C='carros-2',BASE=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
+const C='carros-3',BASE=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('carros-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
