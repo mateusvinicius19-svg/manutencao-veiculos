@@ -8,7 +8,7 @@
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <title>Manutenção dos veículos</title>
-<meta name="claude:search" content="Aplicativo de carro em português para manutenção e pagamentos. Mostra um painel com ponteiro, o km do veículo, o que está vencido ou perto de vencer, o histórico de serviços e gastos, e uma área de Detran com IPVA, licenciamento, multas e parcelamentos. A pessoa registra serviços, marca parcelas pagas, lê prints de débitos com o Claude e ajusta intervalos. Visual grafite de painel digital, com desenho do carro na cor escolhida. Também: controle de troca de óleo, vehicle maintenance tracker.">
+<meta name="claude:search" content="Aplicativo de carro em português para manutenção e pagamentos. Mostra um painel com ponteiro, o km do veículo, o que está vencido ou perto de vencer, uma agenda do que vem pela frente, os gastos por mês com gráfico, o consumo por abastecimento, a comparação de etanol com gasolina, um guia das luzes do painel, a ficha para venda e uma área de Detran com IPVA, licenciamento, multas e parcelamentos. A pessoa registra serviços, marca parcelas pagas, lê prints de débitos com o Claude e ajusta intervalos. Visual grafite de painel digital, com desenho do carro na cor escolhida. Também: controle de troca de óleo, vehicle maintenance tracker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=Saira:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#121518;--card:#1d2126;--up:#2a3037;--ink:#f4f6f8;--mut:#a9b2bd;--line:#323941;--late:#ff7466;--soon:#ffc648;--ok:#cfd8e2}
@@ -28,7 +28,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 </head>
 <body>
 <style>
-#top{padding-top:calc(12px + env(safe-area-inset-top,0px))!important;background:radial-gradient(90% 46% at 50% 40%,#4a535e,#2a3037 45%,#121518 100%);padding-top:12px}
+#top{padding-top:calc(12px + env(safe-area-inset-top,0px))!important;background:radial-gradient(95% 50% at 50% 38%,color-mix(in srgb,var(--cc,#4a535e) 42%,#2a3037),#242a31 52%,#121518 100%);padding-top:12px}
 #cars{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
 #cars button{flex:none;min-height:44px;padding:8px 18px;border-radius:14px;border:0;background:#0000004d;color:var(--ink);font-weight:600}
 #cars button[aria-pressed=true]{background:var(--ink);color:#121518}
@@ -39,6 +39,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #arc{transition:stroke-dashoffset .6s}
 #kmv{position:absolute;left:0;right:0;top:84px}
 #kmv b{display:block;font:700 40px/1 "Saira Semi Condensed",Saira,sans-serif;font-variant-numeric:tabular-nums}
+#top.min{background:none}#top.min h1{font-size:26px}#top.min #cars{padding-bottom:10px}
 #kmb{min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--up);font-weight:600;margin-top:10px}
 #nx{margin-top:16px;font-size:18px;font-weight:600}#nxs{font-size:15px}
 #kmn{margin-top:12px;font-size:15px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
@@ -74,11 +75,24 @@ main{padding-top:16px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.acts .btn{flex:1 1 auto}
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:10px}
 .quick button{min-height:84px;border:0;border-radius:18px;background:var(--up);font-weight:600;font-size:15px;display:grid;justify-items:center;align-content:center;gap:7px;padding:8px 4px}
+.q4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}.q4 button{font-size:14px;line-height:1.2;min-height:92px;align-content:start;padding-top:16px}
+.mix{display:flex;gap:2px;height:12px;margin:12px 0}.mix i{border-radius:4px;background:var(--ok)}.mix .late{background:var(--late)}.mix .soon{background:var(--soon)}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.hd b{font:700 28px/1.1 "Saira Semi Condensed",Saira,sans-serif}
+.pad{padding:16px}.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px}.leg span::before,.sw::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:7px}
+.day{display:grid;place-items:center;align-content:center;width:48px;height:50px;border-radius:13px;background:var(--up);flex:none;font-size:13px;line-height:1.15;color:var(--mut)}.day b{font:700 21px/1 "Saira Semi Condensed",Saira,sans-serif;color:var(--ink)}
+details.g2{margin-top:14px;background:var(--card);border-radius:22px;padding:0 16px}details.g2 summary{min-height:58px;display:flex;align-items:center;justify-content:space-between;font:600 19px "Saira Semi Condensed",Saira,sans-serif;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+details.g2 summary::after{content:"";width:9px;height:9px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}details.g2[open] summary::after{transform:rotate(225deg)}details.g2 .row:first-of-type{border-top:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border-radius:16px;padding:4px;margin-bottom:12px}.seg button{min-height:46px;border:0;border-radius:12px;background:none;font-weight:600;color:var(--mut)}.seg button[aria-pressed=true]{background:#434c56;color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:16px -6px 0}.cols button{border:0;background:none;padding:8px 0 6px;border-radius:12px;display:grid;gap:6px;justify-items:center;font-size:13px;color:var(--mut)}.cols button[aria-pressed=true]{background:var(--up);color:var(--ink)}
+.stk{height:130px;width:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-bottom:1px solid #56606b}.stk i{display:block;background:var(--k);min-height:3px}.stk i:first-child{border-radius:4px 4px 0 0}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:14px}.tb th,.tb td{text-align:right;padding:8px 0;border-top:1px solid var(--line);font-weight:500}.tb th:first-child,.tb td:first-child{text-align:left}
+.a{display:grid;place-items:center;text-decoration:none;text-align:center}
+#print{display:none}@page{margin:16mm}.row small.late{color:var(--late)}.row small.soon{color:var(--soon)}@media print{body>*:not(#print){display:none!important}body{background:#fff;padding:0}#print{display:block;color:#111;font-size:12pt}#print h1{font-size:22pt}#print p{margin:4px 0 12px}#print table{width:100%;border-collapse:collapse}#print td,#print th{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-top:1px solid #bbb}#print tr{break-inside:avoid}}
 .lk a{display:flex;align-items:center;min-height:50px;font-weight:600}.lk a+a{border-top:1px solid var(--line)}
 </style>
 <main class="w">
 <section id="v-sit"></section>
-<section id="v-his" hidden><div id="tot" class="sum"></div><input id="q" type="search" placeholder="Buscar peça, oficina ou observação" aria-label="Buscar no histórico"><div id="hl"></div></section>
+<section id="v-his" hidden><div class="seg" id="seg"><button data-seg="res">Resumo</button><button data-seg="serv">Serviços</button><button data-seg="comb">Combustível</button></div><div id="h-res"></div><div id="h-comb" hidden></div><div id="h-serv" hidden><div id="tot" class="sum"></div><input id="q" type="search" placeholder="Buscar peça, oficina ou observação" aria-label="Buscar no histórico"><div id="hl"></div></div></section>
 <section id="v-det" hidden></section>
 <section id="v-vei" hidden></section>
 </main>
@@ -112,13 +126,14 @@ dl{margin:0;display:grid;gap:10px}dl div{display:flex;justify-content:space-betw
 </style>
 <nav aria-label="Principal"><div>
 <button data-tab="sit"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 18a9 9 0 1 1 15 0M12 14l4-5"/><circle cx="12" cy="14" r="1.5"/></svg>Painel</button>
-<button data-tab="his"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2L4 8M4 4v4h4M12 8v4l3 2"/></svg>Histórico</button>
+<button data-tab="his"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/></svg>Gastos</button>
 <button id="add" data-do="add" aria-label="Registrar"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <button data-tab="det"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9.500 12h6M9.500 16h6"/></svg>Detran</button>
 <button data-tab="vei"><svg class="i" viewBox="0 0 24 24"><path d="M3 16v-4l2.500-1 2-4.500h8l3 4.500 2.500 1v4h-2M8.500 16h6M3 16h1.500"/><circle cx="6.500" cy="16.500" r="2"/><circle cx="16.800" cy="16.500" r="2"/></svg>Veículo</button>
 </div></nav>
 <div id="toast" role="status" hidden><span></span><button type="button">Desfazer</button></div>
 <dialog id="dlg"></dialog>
+<div id="print"></div>
 
 <script>
 // Guarda tudo neste aparelho (localStorage), com a mesma interface de banco de dados do app.
@@ -138,8 +153,8 @@ const doc=p=>{const[n,i]=p.split('/');return{id:i,path:p,get:async()=>one(n,i),o
 const db={doc,collection:n=>({doc:i=>doc(n+'/'+(i||Date.now().toString(36)+Math.random().toString(36).slice(2,8))),onSnapshot:f=>sub(n,null,f)})};
 read();addEventListener('storage',e=>{if(e.key===KEY){read();fire()}});
 window.baixar=(nome,data,tipo)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:tipo}));a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
-window.backup={tirar:()=>JSON.stringify({app:'carros',versao:1,veiculos:mem.veiculos||{},registros:mem.registros||{},contas:mem.contas||{}}),
-  por(t){const o=JSON.parse(t),n={};if(o?.app!=='carros')throw 0;for(const k of['veiculos','registros','contas']){if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))throw 0;n[k]=o[k]}const old=mem;mem=n;try{write()}catch(e){mem=old;throw e}fire()}};
+window.backup={tirar:()=>JSON.stringify({app:'carros',versao:1,veiculos:mem.veiculos||{},registros:mem.registros||{},contas:mem.contas||{},abast:mem.abast||{}}),
+  por(t){const o=JSON.parse(t),n={};if(o?.app!=='carros')throw 0;for(const k of['veiculos','registros','contas']){if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))throw 0;n[k]=o[k]}n.abast=o.abast&&typeof o.abast==='object'&&!Array.isArray(o.abast)?o.abast:{};const old=mem;mem=n;try{write()}catch(e){mem=old;throw e}fire()}};
 window.claude={use:async n=>n==='db'?db:n==='downloads'?{save:async x=>baixar(x.filename,x.data,'text/csv;charset=utf-8')}:null};
 navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
@@ -167,18 +182,18 @@ pneus:I('Pneus',15000,60,'ro'),lub:I('Lubrificar a corrente',500,1,'tr'),rel:I('
 bat:I('Bateria',null,36,'el'),lic:I('Licenciamento',null,12,'do'),seg:I('Seguro',null,12,'do')}};
 
 const SV=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,P=d=>SV(`<path d="${d}"/>`);
-const IC={mo:P('M12 3s6 7 6 11.500a6 6 0 0 1-12 0C6 10 12 3 12 3z'),fr:SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 5.500v.1M12 18.400v.1M5.500 12h.1M18.400 12h.1"/>'),ro:SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 7v10M7 12h10"/>'),tr:P('M6 5v14M12 5v14M18 5v7M6 12h12'),el:P('M13 3L5 14h6l-1 7 8-11h-6z'),ou:P('M20 7a5 5 0 0 1-6.500 6L7 19.500 4.500 17 11 10.500A5 5 0 0 1 17 4l-3 3 3 3z'),
+const IC={mo:P('M12 3s6 7 6 11.500a6 6 0 0 1-12 0C6 10 12 3 12 3z'),fr:SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 5.500v.1M12 18.400v.1M5.500 12h.1M18.400 12h.1"/>'),ro:SV('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 7v10M7 12h10"/>'),tr:P('M6 5v14M12 5v14M18 5v7M6 12h12'),el:P('M13 3L5 14h6l-1 7 8-11h-6z'),gas:P('M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3.500 20h12M7.500 7.500h4v3h-4zM14 11h2a1.500 1.500 0 0 1 1.500 1.500V16a1.500 1.500 0 0 0 3 0V9l-3-3'),flex:P('M7 4v13M3.500 13.500L7 17l3.500-3.500M17 20V7M13.500 10.500L17 7l3.500 3.500'),ou:P('M20 7a5 5 0 0 1-6.500 6L7 19.500 4.500 17 11 10.500A5 5 0 0 1 17 4l-3 3 3 3z'),
 ipva:P('M4 10l8-6 8 6M6 10v8M10 10v8M14 10v8M18 10v8M4 20h16'),lic:P('M6 3h9l4 4v14H6zM9.500 14l2 2 4-4'),multa:P('M12 4l9 16H3zM12 10v4M12 17v.1'),parc:P('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3'),seg:P('M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z')};
 const CT={ipva:'IPVA',lic:'Licenciamento',multa:'Multa',parc:'Parcelamento',seg:'Seguro',ou:'Outro'};
 // Vencimento do IPVA 2027 em SP: dia por final de placa, de janeiro a maio (Decreto 70.960/2026).
 const SP27=[22,11,12,13,14,15,18,19,20,21];
 const CORES={prata:'#c3c9d0',branco:'#f1f2f2',preto:'#33383e',cinza:'#7b838c',vermelho:'#c5261d',vinho:'#7a1f2b',azul:'#2a62b8',verde:'#2f7150',amarelo:'#e5b52a',bege:'#c9b796'};
 const wheel=(x,y,q)=>`<g transform="translate(${x} ${y})"><circle r="${q}" fill="#15181b"/><circle r="${q*.66}" fill="#aeb6bf"/><circle r="${q*.54}" fill="#59626c"/>${[0,72,144,216,288].map(a=>`<rect x="${-q*.08}" y="${-q*.6}" width="${q*.16}" height="${q*.6}" fill="#d5dbe1" transform="rotate(${a})"/>`).join('')}<circle r="${q*.16}" fill="#d5dbe1"/></g>`;
-const draw=v=>{const c=CORES[v.cor]||CORES.prata,mt=v.tipo==='moto';return`<defs><linearGradient id="bm" x1="0" x2="1"><stop stop-color="#fff3cf" stop-opacity=".6"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5c6b7a"/><stop offset=".5" stop-color="#232b33"/></linearGradient></defs><ellipse cx="205" cy="139" rx="190" ry="7" fill="#000" opacity=".55"/>`+(mt?
+const draw=v=>{const c=CORES[v.cor]||CORES.prata,mt=v.tipo==='moto',d2=/2 portas|corsa wind/i.test(v.nome+' '+(v.obs||''));return`<defs><linearGradient id="bm" x1="0" x2="1"><stop stop-color="#fff3cf" stop-opacity=".6"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5c6b7a"/><stop offset=".5" stop-color="#232b33"/></linearGradient></defs><ellipse cx="214" cy="139" rx="174" ry="7" fill="#000" opacity=".55"/>`+(mt?
 `<path d="M322 62L460 46V120z" fill="url(#bm)"/>${wheel(108,102,36)}${wheel(306,102,36)}<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M306 102L276 38M108 102l92-8" stroke="#aeb6bf" stroke-width="8"/><path d="M276 40l-22-12" stroke="#d5dbe1" stroke-width="6"/><path d="M96 118l90 0 26-14" stroke="#8b95a1" stroke-width="9"/></g><path d="M176 74h70l10 34-24 14h-44z" fill="#48515b"/><path d="M196 86h44M198 96h44M200 106h42" stroke="#7b858f" stroke-width="3"/>${['fill="'+c+'"','fill="url(#sh)"'].map(f=>`<path d="M190 58C206 36 248 32 276 46L262 74 206 78z" ${f}/><path d="M84 50l60 4 44 8-8 14-50-4z" ${f}/>`).join('')}<path d="M100 46c30-6 70 0 94 12l-8 8c-30-6-60-8-88-10z" fill="#15181b"/><path d="M276 44l34 4c8 6 10 16 4 24l-30-2z" fill="${c}"/><path d="M310 50q12 9 5 20l-8-2z" fill="#fff3cf"/><path d="M84 50l-6 8 8 4z" fill="#ff5043"/>`
-:`<path d="M362 82L460 62V126L366 94z" fill="url(#bm)"/>${['fill="'+c+'"','fill="url(#sh)"'].map(f=>`<path d="M40 114C32 112 29 102 30 88L35 67C44 58 54 38 72 29 92 21 150 19 196 22 228 25 254 42 280 61 314 63 346 69 360 79 371 87 373 99 371 112L338 114A32 32 0 0 0 274 114H133A32 32 0 0 0 69 114z" ${f}/>`).join('')}<path d="M57 61C65 46 74 37 90 33L148 30V61zM157 30L193 31C216 33 238 47 257 61H157z" fill="url(#gl)"/><path d="M78 57l20-22h12L90 57zM172 57l20-22h9l-20 22z" fill="#fff" opacity=".13"/><path d="M152 62v48M260 63c4 16 2 34-8 48M66 64c-2 6-3 10-2 16" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="1.6"/><path d="M36 72C120 66 240 66 352 78" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/><path d="M134 77h13M236 77h13" stroke="#000" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/><path d="M133 106H274l2 8H131z" fill="#000" opacity=".4"/><path d="M244 54l14-3 5 8-15 3z" fill="${c}"/><path d="M340 74c14 2 22 8 26 17l-16-1c-6-4-9-9-10-16z" fill="#fff6dc"/><path d="M34 70l12 1-3 18H31z" fill="#e5382c"/><path d="M352 100h19v8h-17z" fill="#15181b"/>${wheel(101,113,26)}${wheel(306,113,26)}`)};
+:`<path d="M362 82L460 62V126L366 94z" fill="url(#bm)"/>${['fill="'+c+'"','fill="url(#sh)"'].map(f=>`<path d="M72 114C62 113 59 104 60 90L64 70C72 56 80 40 96 30 116 22 160 19 200 22 232 25 256 42 281 61 314 63 346 69 360 79 371 87 373 99 371 112L338 114A32 32 0 0 0 274 114H156A32 32 0 0 0 92 114z" ${f}/>`).join('')}${d2?'<path d="M88 61C93 47 101 38 113 33L146 30V61z':'<path d="M88 61C93 47 101 38 113 33L170 30V61z'}M${d2?'154 30L195 31':'179 30L197 31'}C218 33 239 47 258 61H${d2?154:179}z" fill="url(#gl)"/><path d="M106 57l18-21h11l-18 21zM196 57l17-19 8 4-14 15z" fill="#fff" opacity=".13"/><path d="${d2?'M150 62v48':'M174 62v48M150 82c-2-8-6-14-10-20'}M261 63c4 16 2 34-8 48M88 66c-2 6-2 10-1 16" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="1.6"/><path d="M66 73C140 66 250 66 352 78" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/><path d="${d2?'M160 77h13':'M158 77h11M182 77h13'}" stroke="#000" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/><path d="M156 106H274l2 8H154z" fill="#000" opacity=".4"/><path d="M245 54l14-3 5 8-15 3z" fill="${c}"/><path d="M340 74c14 2 22 8 26 17l-16-1c-6-4-9-9-10-16z" fill="#fff6dc"/><path d="M65 66l10 2-3 20H60z" fill="#e5382c"/><path d="M352 100h19v8h-17z" fill="#15181b"/>${wheel(124,113,26)}${wheel(306,113,26)}`)};
 $('tk').innerHTML=Array.from({length:21},(_,i)=>{const a=(190-i*10)*Math.PI/180,q=i%5?108:103,X=n=>(160+n*Math.cos(a)).toFixed(1),Y=n=>(150-n*Math.sin(a)).toFixed(1);return`<path d="M${X(114)} ${Y(114)}L${X(q)} ${Y(q)}"/>`}).join('');
-let db,dl,smp,ctl,V=[],L=[],C=[],okV=0,okL=0,okC=0,tab='sit',vid=null,open=null,fail='',undo=null,tt;
+let db,dl,smp,ctl,V=[],L=[],C=[],A=[],okV=0,okL=0,okC=0,okA=0,seg='res',ms=null,tab='sit',vid=null,open=null,fail='',undo=null,tt;
 try{vid=localStorage.getItem('mv-vid')}catch{}
 const DAY=864e5,today=()=>{const d=new Date;return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
@@ -196,7 +211,7 @@ const items=v=>{const o={};for(const[k,t]of Object.entries(v.plano||TPL[v.tipo]|
 const logs=v=>L.filter(l=>l.v===v.id).sort((a,b)=>String(b.data).localeCompare(String(a.data))||(b.km||0)-(a.km||0)||(b.criado||0)-(a.criado||0));
 const has=(l,i)=>(l.itens||[]).some(x=>x.i===i);
 function rate(v){ // km por mês: pelas leituras com 30+ dias de distância, senão pelo valor informado
-  const lim=iso(addM(today(),-12)),p=[...(v.leit||[]),...L.filter(l=>l.v===v.id&&l.km).map(l=>({d:l.data,km:l.km}))].filter(x=>x.d>=lim&&x.km<=v.km).sort((a,b)=>a.d.localeCompare(b.d));
+  const lim=iso(addM(today(),-12)),p=[...(v.leit||[]),...[...L,...A].filter(l=>l.v===v.id&&l.km).map(l=>({d:l.data,km:l.km}))].filter(x=>x.d>=lim&&x.km<=v.km).sort((a,b)=>a.d.localeCompare(b.d));
   if(p.length>1){const a=p[0],b=p[p.length-1],n=days(pd(a.d),pd(b.d));if(n>=30&&b.km>a.km)return(b.km-a.km)/n*30.4}
   return v.kmMes||null}
 function est(v){const r=rate(v);return v.km+(r&&v.kmEm?r/30.4*Math.max(0,days(pd(v.kmEm),today())):0)}
@@ -229,16 +244,16 @@ const mine=v=>C.filter(c=>c.v===v.id).map(c=>({c,x:cst(c)})).sort((a,b)=>(a.x.ld
 function render(){
   document.querySelectorAll('nav [data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   for(const t of['sit','his','det','vei'])$('v-'+t).hidden=t!==tab;
-  const v=car(),ready=okV&&okL&&okC;$('add').disabled=!v||!ready;$('cl').hidden=!v||!ready||tab!=='sit';$('car').toggleAttribute('hidden',!v||!ready||tab!=='sit');$('kmn').hidden=true;
+  const v=car(),ready=okV&&okL&&okC&&okA;$('add').disabled=!v||!ready;$('cl').hidden=!v||!ready||tab!=='sit';$('car').toggleAttribute('hidden',!v||!ready||tab!=='sit');$('kmn').hidden=true;
   if(!ready||!v){
     $('cars').innerHTML='';$('nome').textContent='Manutenção dos veículos';
     $('sub').textContent=fail||(ready?'Cadastre o primeiro veículo para começar.':'Carregando seus dados…');
     $('v-sit').innerHTML=ready?`<div class="empty"><h2>Nenhum veículo ainda</h2><p>Escolha um modelo com os prazos do manual ou cadastre outro. Depois informe o km atual.</p><div class="acts">${Object.entries(MODELOS).map(([k,m])=>`<button class="btn" data-do="car" data-t="${k}">${m.nome} ${m.ano}</button>`).join('')}<button class="btn alt" data-do="car">Outro veículo</button><button class="btn alt" data-do="rest">Restaurar backup</button></div></div>`:'';
-    $('v-vei').innerHTML=$('v-det').innerHTML=$('v-sit').innerHTML;$('tot').innerHTML=$('hl').innerHTML='';return}
+    $('v-vei').innerHTML=$('v-det').innerHTML=$('v-sit').innerHTML;$('h-res').innerHTML=$('v-sit').innerHTML;$('seg').hidden=$('h-serv').hidden=$('h-comb').hidden=true;$('h-res').hidden=false;return}
   vid=v.id;
   $('cars').innerHTML=V.map(x=>`<button data-car="${esc(x.id)}" aria-pressed="${x===v}">${esc(x.nome)}</button>`).join('')+'<button data-do="car">Adicionar</button>';
   $('nome').textContent=v.nome;$('sub').textContent=[v.ano,v.placa,v.obs].filter(Boolean).join(' · ')||(v.tipo==='moto'?'Moto':'Carro');
-  $('car').innerHTML=draw(v);$('kmt').textContent=num(v.km);
+  $('car').innerHTML=draw(v);$('top').style.setProperty('--cc',CORES[v.cor]||CORES.prata);$('top').className=tab==='sit'?'':'min';$('kmt').textContent=num(v.km);
   const o={late:0,soon:1,ok:2},nx=items(v).map(t=>({t,c:calc(v,t)})).filter(x=>x.c.s in o).sort((x,y)=>o[x.c.s]-o[y.c.s]||y.c.use-x.c.use)[0];
   $('nx').textContent=nx?nx.t.n:'Sem próximo serviço';$('nxs').textContent=nx?txt(nx.c):'Informe a última vez de um item abaixo.';$('nxs').className=nx?nx.c.s:'mut';
   $('arc').style.stroke=nx?`var(--${nx.c.s})`:'none';$('arc').style.strokeDashoffset=nx?100-nx.c.use*100:100;
@@ -250,13 +265,49 @@ function sit(v){
   const a=items(v).map(t=>({t,c:calc(v,t)})),by=s=>a.filter(x=>x.c.s===s).sort((x,y)=>(y.c.use||0)-(x.c.use||0));
   const row=({t,c})=>`<button class="row" data-do="item" data-a="${esc(t.id)}"><span class="ic">${IC[t.g]||IC.ou}</span><span class="c"><span class="t"><b>${esc(t.n)}</b><span class="${c.s}">${c.s==='none'?(c.falta?'Falta o km da última':'Informar última'):esc(txt(c))}</span></span>${c.s==='none'?'':`<span class="bar ${c.s}"><i style="width:${c.use*100}%"></i></span><small>Próxima: ${due(c)}</small>`}</span></button>`;
   const late=by('late'),soon=by('soon'),ok=by('ok'),none=by('none');
-  const sec=(h,l,p)=>box(h,l.map(row).join(''),p),cs=mine(v).filter(m=>m.x.s==='late'||m.x.s==='soon');
-  $('v-sit').innerHTML=`<div class="sum"><div class="${late.length?'late':''}"><b>${late.length}</b>${late.length===1?'vencido':'vencidos'}</div><div class="${soon.length?'soon':''}"><b>${soon.length}</b>perto de vencer</div><div><b>${ok.length}</b>em dia</div></div>`
-  +(none.length===a.length&&a.length?'<div class="empty"><h2>Comece pelo que você lembra</h2><p>Toque em um item abaixo e diga quando foi a última vez. A partir daí o app calcula a próxima.</p></div>':'')
-  +box('Pagamentos',cs.map(m=>crow(m.c)).join(''))+sec('Fazer agora',late)+sec('Perto de vencer',soon)+sec('Em dia',ok)+sec('Sem registro',none,'Informe a última vez para receber o aviso.')}
+  const todo=[...late,...soon],tr=todo.length+ok.length,cs=mine(v).filter(m=>m.x.nx);
+  const ag=[...cs.map(({c,x})=>({d:x.nx.due,n:cname(c),s:x.s,t:ctx(x),z:c.valor!=null?rs(c.valor):'',b:`data-do="cta" data-e="${esc(c.id)}"`})),...ok.map(({t,c})=>({d:quando(c),n:t.n,s:'',t:txt(c),z:'',b:`data-do="item" data-a="${esc(t.id)}"`}))].filter(x=>x.d).sort((x,y)=>x.d-y.d).slice(0,6);
+  const fold=(k,h,l)=>l.length?`<details class="g2" data-k="${k}" ${abre.has(k)||(k==='none'&&!tr)?'open':''}><summary>${h} (${l.length})</summary>${l.map(row).join('')}</details>`:'';
+  let bk=null;try{bk=localStorage.getItem('mv-bkp')}catch{}
+  $('v-sit').innerHTML=`<div class="quick q4"><button data-do="abast">${IC.gas}Abastecer</button><button data-do="log">${IC.ou}Serviço</button><button data-do="flex">${IC.flex}Etanol ou gasolina</button><button data-do="luz">${IC.multa}Luz do painel</button></div>`
+  +(tr?`<div class="card pad"><div class="hd"><b>${ok.length} de ${tr} em dia</b><span class="mut">itens acompanhados</span></div><div class="mix" aria-hidden="true">${[['late',late],['soon',soon],['',ok]].map(([k,l])=>l.length?`<i class="${k}" style="flex:${l.length}"></i>`:'').join('')}</div><div class="leg"><span style="--k:var(--late)">${late.length} ${late.length===1?'vencido':'vencidos'}</span><span style="--k:var(--soon)">${soon.length} perto de vencer</span></div></div>`
+    :'<div class="empty"><h2>Comece pelo que você lembra</h2><p>Toque em um item abaixo e diga quando foi a última vez. A partir daí o app calcula a próxima.</p></div>')
+  +(todo.length?box('Para fazer',todo.map(row).join(''))+'<div class="acts"><button class="btn" data-do="oficina">Enviar lista para a oficina</button></div>':'')
+  +box('Agenda',ag.map(x=>`<button class="row" ${x.b}><span class="day"><b>${x.d.getDate()}</b>${mes(x.d)}${x.d.getFullYear()!==today().getFullYear()?'/'+String(x.d.getFullYear()).slice(2):''}</span><span class="c"><span class="t"><b>${esc(x.n)}</b><span>${x.z}</span></span><small class="${x.s}">${x.t}</small></span></button>`).join(''),'Pagamentos e próximas trocas, com a data prevista.')
+  +fold('ok','Em dia',ok)+fold('none','Sem registro',none)
+  +((L.length||C.length||A.length)&&(!bk||days(pd(bk),today())>30)?`<div class="empty"><h2>Guarde uma cópia dos dados</h2><p>${bk?'Seu último backup foi em '+br(bk)+'.':'Você ainda não fez backup neste celular.'} Se o celular quebrar, é ele que recupera tudo.</p><button class="btn alt" data-do="bkp">Fazer backup</button></div>`:'')}
 
-function his(v){
-  const all=logs(v),y=String(today().getFullYear()),lim=iso(addM(today(),-12)),S=l=>l.reduce((s,x)=>s+(x.valor||0),0),r0=n=>'R$\u00a0'+num(n);
+// Gastos: s serviços, c combustível, d documentos e contas pagas (só parcelas com data de pagamento).
+const CAT={s:['Serviços','#3987e5'],c:['Combustível','#d95926'],d:['Documentos','#199e70']},FU={g:'Gasolina',e:'Etanol',d:'Diesel',n:'GNV'},abre=new Set;
+const mes=d=>d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),n1=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}),r0=n=>'R$\u00a0'+num(n);
+const quando=c=>{const a=[c.dd,c.prev].filter(Boolean).sort((x,y)=>x-y);return a[0]||null};
+const gcal=(t,d)=>{const z=x=>iso(x).replace(/-/g,''),f=new Date(d);f.setDate(f.getDate()+1);return`<a class="btn alt a" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t)}&dates=${z(d)}/${z(f)}">Lembrar na Google Agenda</a>`};
+const gastos=v=>[...L.filter(l=>l.v===v.id&&l.valor).map(l=>({d:l.data,k:'s',x:l.valor})),...A.filter(a=>a.v===v.id&&a.valor).map(a=>({d:a.data,k:'c',x:a.valor})),...C.filter(c=>c.v===v.id&&c.valor).flatMap(c=>Object.values(c.pg||{}).filter(p=>/^\d{4}-/.test(p||'')).map(p=>({d:p,k:'d',x:c.valor})))];
+// Consumo: km entre dois tanques cheios dividido pelos litros colocados depois do primeiro. O combustível queimado é o que já estava no tanque.
+function cons(v){const a=A.filter(x=>x.v===v.id).sort((x,y)=>x.km-y.km||x.data.localeCompare(y.data)),por={},T={km:0,l:0,rs:0},F={};let b=null,l=0,c=0,cs=new Set;
+  for(const x of a){if(b){l+=x.l;c+=x.valor||0}
+    if(x.cheio){if(b&&x.km>b.km&&l>0){const km=x.km-b.km;por[x.id]=km/l;T.km+=km;T.l+=l;T.rs+=c;if(cs.size===1){const f=F[[...cs][0]]??={km:0,l:0};f.km+=km;f.l+=l}}b=x;l=c=0;cs=new Set}
+    cs.add(x.comb)}
+  return{a:a.reverse(),por,kml:T.l?T.km/T.l:null,rkm:T.km&&T.rs?T.rs/T.km:null,F:Object.fromEntries(Object.entries(F).map(([k,f])=>[k,f.km/f.l]))}}
+
+function his(v){$('seg').hidden=false;for(const k of['res','serv','comb'])$('h-'+k).hidden=k!==seg;
+  $('seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.seg===seg));({res,serv,comb})[seg](v)}
+function res(v){
+  const g=gastos(v),T=today(),M=Array.from({length:6},(_,i)=>{const d=new Date(T.getFullYear(),T.getMonth()-5+i,1),k=iso(d).slice(0,7),o={d,k,s:0,c:0,d$:0};for(const x of g)if(x.d.startsWith(k))o[x.k==='d'?'d$':x.k]+=x.x;o.t=o.s+o.c+o.d$;return o});
+  if(!g.length){$('h-res').innerHTML='<div class="empty"><h2>Nenhum gasto ainda</h2><p>Registre serviços, abastecimentos e contas pagas. O app soma tudo e mostra quanto o carro custa por mês.</p><button class="btn" data-do="add">Registrar</button></div>';return}
+  const lim=iso(addM(T,-12)),ano=g.filter(x=>x.d>lim),tot=ano.reduce((s,x)=>s+x.x,0),pri=ano.reduce((m,x)=>x.d<m?x.d:m,iso(T)),n=Math.max(1,Math.min(12,Math.ceil(days(pd(pri),T)/30.4))),md=tot/n,rt=rate(v),cf=cons(v).rkm,pk=rt?cf?cf+ano.filter(x=>x.k!=='c').reduce((s,x)=>s+x.x,0)/n/rt:md/rt:null,mx=Math.max(1,...M.map(m=>m.t)),sel=M.find(m=>m.k===ms)||M[5],K=[['d$','d'],['c','c'],['s','s']];
+  $('h-res').innerHTML=`<div class="sum"><div class="m"><b>${r0(tot)}</b>em 12 meses</div><div class="m"><b>${r0(md)}</b>por mês, em média</div><div class="m"><b>${pk?rs(pk):'–'}</b>${rt?'por km rodado':'por km: falta atualizar o km'}</div></div>
+  <div class="card pad"><div class="hd"><h2 style="font-size:21px">Gastos por mês</h2><span class="mut">Toque em um mês</span></div>
+  <div class="cols">${M.map(m=>`<button data-ms="${m.k}" aria-pressed="${m===sel}" aria-label="${mes(m.d)}: ${rs(m.t)}"><span>${m.t?num(m.t):'0'}</span><span class="stk">${K.map(([f,c])=>m[f]?`<i style="--k:${CAT[c][1]};height:${m[f]/mx*122}px"></i>`:'').join('')}</span>${mes(m.d)}</button>`).join('')}</div>
+  <dl style="margin-top:16px"><div><dt>Total de ${sel.d.toLocaleDateString('pt-BR',{month:'long'})}</dt><dd>${rs(sel.t)}</dd></div>${[...K].reverse().map(([f,c])=>`<div><dt class="sw" style="--k:${CAT[c][1]}">${CAT[c][0]}</dt><dd>${rs(sel[f])}</dd></div>`).join('')}</dl></div>
+  <details class="g2" data-k="tab" ${abre.has('tab')?'open':''}><summary>Ver em tabela</summary><table class="tb"><tr><th>Mês</th><th>Serviços</th><th>Combust.</th><th>Docs.</th></tr>${M.map(m=>`<tr><td>${mes(m.d)}/${String(m.d.getFullYear()).slice(2)}</td><td>${num(m.s)}</td><td>${num(m.c)}</td><td>${num(m.d$)}</td></tr>`).join('')}</table></details>`}
+function comb(v){const c=cons(v);
+  $('h-comb').innerHTML=(c.a.length?`<div class="sum"><div class="m"><b>${c.kml?n1(c.kml):'–'}</b>km por litro</div><div class="m"><b>${c.rkm?rs(c.rkm):'–'}</b>de combustível por km</div><div class="m"><b>${r0(c.a.filter(x=>x.data.slice(0,7)===iso(today()).slice(0,7)).reduce((s,x)=>s+(x.valor||0),0))}</b>neste mês</div></div>${c.F.g&&c.F.e?`<p class="mut" style="margin-top:12px">Sua média: ${n1(c.F.g)} km/l na gasolina e ${n1(c.F.e)} km/l no etanol.</p>`:''}${c.kml?'':'<p class="mut" style="margin-top:12px">A média aparece depois de dois abastecimentos com tanque cheio.</p>'}`:'')
+  +`<div class="acts"><button class="btn" data-do="abast">Abastecer</button><button class="btn alt" data-do="flex">Etanol ou gasolina</button></div>`
+  +(c.a.length?box('Abastecimentos',c.a.map(x=>`<button class="row" data-do="abast" data-e="${esc(x.id)}"><span class="ic">${IC.gas}</span><span class="c"><span class="t"><b>${FU[x.comb]||'Combustível'}</b><span>${x.valor?rs(x.valor):''}</span></span><small>${esc([br(x.data),num(x.km)+' km',x.l.toLocaleString('pt-BR',{maximumFractionDigits:2})+' l',c.por[x.id]?'fez '+n1(c.por[x.id])+' km/l desde o anterior':x.cheio?'':'tanque parcial',x.posto].filter(Boolean).join(' · '))}</small></span></button>`).join('')):'<div class="empty"><h2>Nenhum abastecimento</h2><p>Informe km, valor e preço do litro. Com dois tanques cheios o app já calcula quantos km por litro o carro faz.</p></div>')}
+
+function serv(v){
+  const all=logs(v),y=String(today().getFullYear()),lim=iso(addM(today(),-12)),S=l=>l.reduce((s,x)=>s+(x.valor||0),0);
   const B=n=>`<b>${r0(n)}</b>`;
   $('tot').innerHTML=`<div class="m">${B(S(all.filter(l=>l.data.startsWith(y))))}em ${y}</div><div class="m">${B(S(all.filter(l=>l.data>=lim))/12)}por mês, em 12 meses</div><div class="m">${B(S(all))}no total</div>`;
   const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nz($('q').value.trim());
@@ -278,10 +329,13 @@ function det(v){
   ${box('Pagos',by(['done']))}
   <h2 class="g">Consultar débitos</h2><p class="mut">O app não puxa os débitos sozinho. Consulte no site oficial${smp?', tire um print e use o botão Ler print do Detran.':' e cadastre aqui.'}</p><div class="card lk"><a href="https://www.detran.sp.gov.br" target="_blank" rel="noopener">Detran-SP</a><a href="https://portalservicos.senatran.serpro.gov.br" target="_blank" rel="noopener">Senatran: multas e CNH</a><a href="https://www.sfp.sp.gov.br/sefaz/noticias/calendarioipva" target="_blank" rel="noopener">Sefaz-SP: calendário do IPVA 2027</a></div>`}
 
+const ESP=[['oleo','Óleo do motor'],['cal','Calibragem dos pneus'],['pneu','Medida dos pneus'],['bat','Bateria'],['seg','Telefone do seguro']];
 function vei(v){
   const r=rate(v),it=items(v);
   $('v-vei').innerHTML=`<div class="card" style="padding-top:16px"><dl><div><dt>Média rodada</dt><dd>${r?num(r)+' km por mês':'Ainda sem dados'}</dd></div><div><dt>Serviços registrados</dt><dd>${logs(v).length}</dd></div></dl></div>
-  <div class="acts"><button class="btn" data-do="car" data-e="${esc(v.id)}">Editar veículo</button><button class="btn alt" data-do="copy">Copiar histórico</button>${dl?'<button class="btn alt" data-do="csv">Baixar planilha</button>':''}</div>
+  <div class="acts"><button class="btn" data-do="ficha">Ficha para venda</button><button class="btn alt" data-do="car" data-e="${esc(v.id)}">Editar veículo</button></div>
+  <h2 class="g">Dados rápidos</h2><p class="mut">Para ter na mão no posto, na loja de peças ou na estrada.</p><div class="card pad"><dl>${ESP.map(([k,n])=>`<div><dt>${n}</dt><dd>${v.esp?.[k]?esc(v.esp[k]):'<span class="mut">Não informado</span>'}</dd></div>`).join('')}</dl><button class="btn alt" style="width:100%;margin-top:14px" data-do="esp">Preencher</button></div>
+  <h2 class="g">Histórico</h2><div class="acts"><button class="btn alt" data-do="copy">Copiar</button>${dl?'<button class="btn alt" data-do="csv">Baixar planilha</button>':''}</div>
   <h2 class="g">Backup</h2><p class="mut">Os dados ficam só neste celular. Guarde uma cópia de vez em quando.</p><div class="acts"><button class="btn alt" data-do="bkp">Fazer backup</button><button class="btn alt" data-do="rest">Restaurar backup</button></div>
   <h2 class="g">Intervalos</h2><p class="mut">${v.fonte?esc(v.fonte):'São valores comuns, para começar. Confira no manual do veículo e toque para ajustar.'}</p>
   ${Object.entries(G).map(([k,n])=>{const l=it.filter(t=>t.g===k);return l.length?`<h3 class="mut" style="margin:20px 0 0;font-size:17px">${n}</h3><div class="card">`+l.map(t=>`<button class="row" data-do="plan" data-a="${esc(t.id)}"><span class="c t"><b>${esc(t.n)}</b><span>${inter(t)}</span></span></button>`).join('')+'</div>':''}).join('')}
@@ -291,7 +345,30 @@ function vei(v){
 const head=t=>`<header><h2>${esc(t)}</h2><button type="button" class="x" data-do="close">Fechar</button></header>`;
 const F=(id,l,val='',x='',h='')=>`<label class="f">${l}<input id="${id}" name="${id}" value="${esc(val)}" ${x}>${h?`<small>${h}</small>`:''}</label>`;
 const N='inputmode="numeric" autocomplete="off"',end=(t,del)=>`<p class="err" id="err" hidden></p><button class="btn">${t}</button>${del?`<button type="button" class="btn bad" data-do="del">${del}</button>`:''}`;
+// Luzes: v = vermelha (parar), a = amarela (atenção). Orientação geral; o manual do carro manda.
+const LUZ=[['v','Pressão do óleo','M3 11h4l3-2h5l5 2-4 6H7v-4H3zM20 14v2','Pare em lugar seguro e desligue o motor na hora. Veja o nível do óleo. Se a luz continuar, não ligue: chame o guincho.'],
+['v','Temperatura do motor','M12 4v9M12 6h3M12 9h3M3 18q3-2 6 0t6 0 6 0','Pare e desligue o motor. Não abra o reservatório com o motor quente, porque o líquido ferve e queima. Espere esfriar antes de ver o nível.'],
+['v','Freio','M12 8v5M12 16v.1M4 6a10 10 0 0 0 0 12M20 6a10 10 0 0 1 0 12M12 5.500a6.500 6.500 0 1 0 .1 0','Veja se o freio de mão está puxado. Se não estiver, pode ser falta de fluido: não siga viagem, chame o guincho.'],
+['v','Bateria','M4 8h16v11H4zM7 8V5M17 8V5M7 13h3M14 13h3M15.500 11.500v3','O alternador pode não estar carregando e o carro pode apagar. Desligue som e ar e vá direto a um eletricista. Se a direção pesar ou a temperatura subir, pare.'],
+['v','Airbag','M9 6a2 2 0 1 0 .1 0M7 11l5 1 4 5M7 11v7h6M17 9a3 3 0 1 0 .1 0','O airbag pode não abrir numa batida. Leve para verificar logo.'],
+['a','Injeção eletrônica','M5 10h3l2-2h5v3h3v7h-8l-2-2H5zM11 8V5M8.500 5h5','Acesa direto: leve à oficina assim que der. Piscando: o motor está falhando, alivie o pé e procure uma oficina na hora.'],
+['a','ABS','M12 5a7 7 0 1 0 .1 0M4 6a10 10 0 0 0 0 12M20 6a10 10 0 0 1 0 12M9 14l1.500-4 1.500 4M14 10v4','O freio comum funciona, mas a roda pode travar numa freada forte. Leve para verificar. Se a luz do freio acender junto, pare.'],
+['a','Combustível na reserva','M5 20V5h8v15M4 20h10M7 8h4M13 11h3v5a1.500 1.500 0 0 0 3 0V9l-2-2','Abasteça logo. Rodar sempre na reserva desgasta a bomba.']];
+const area=(id,l,v,p)=>F(id,l,v,`maxlength="60" placeholder="${p}"`),dec=x=>{x=String(x??'').replace(/[^\d,.]/g,'');if(x.includes(','))x=x.replace(/\./g,'').replace(',','.');return x&&isFinite(+x)?+x:null},vg=(n,d)=>n==null?'':n.toFixed(d).replace('.',',');
+const flexR=()=>{const v=car(),f=v?cons(v).F:{},lim=f.g&&f.e?f.e/f.g:.7,e=dec(val('f-et')),g=dec(val('f-ga'));if(!e||!g)return`O etanol compensa quando custa até ${num(lim*100)}% do preço da gasolina.`;const p=e/g;return`<b style="font-size:24px;display:block">Abasteça com ${p<=lim?'etanol':'gasolina'}</b>O etanol está a ${num(p*100)}% do preço da gasolina. Compensa até ${num(lim*100)}%${f.g&&f.e?', pelo consumo do seu carro':', pela regra geral'}.`};
 const D={
+novo(){return`<div class="in">${head('O que vai registrar?')}<div class="quick" style="grid-template-columns:1fr 1fr;margin:0">${[['abast','gas','Abastecimento'],['log','ou','Serviço ou troca'],['conta','ipva','Conta ou multa'],['km','ro','Km do painel']].map(([d,i,n])=>`<button data-do="${d}">${IC[i]}${n}</button>`).join('')}</div></div>`},
+abast({e}){const v=car(),x=e&&A.find(a=>a.id===e);if(e&&!x)return'';const u=cons(v).a[0],k=x?.comb||u?.comb||'g';
+  return`<form>${head(x?'Editar abastecimento':'Abastecer')}<div class="two">${F('f-data','Data',x?.data||iso(today()),`type="date" required max="${iso(today())}"`)}${F('f-km','Km no painel',x?num(x.km):'',N+` required placeholder="${num(v.km)}"`)}</div>
+  <fieldset><legend>Combustível</legend><div class="chips">${Object.entries(FU).map(([a,n])=>`<label><input type="radio" name="fu" id="fu-${a}" value="${a}" ${a===k?'checked':''}><span>${n}</span></label>`).join('')}</div></fieldset>
+  <div class="two">${F('f-valor','Valor pago (R$)',vg(x?.valor,2),'inputmode="decimal" autocomplete="off"')}${F('f-preco','Preço do litro (R$)',vg(x?.preco,3).replace(/0$/,''),'inputmode="decimal" autocomplete="off"')}</div>
+  ${F('f-l','Litros',x?vg(x.l,3):'','inputmode="decimal" autocomplete="off" required','Preenche sozinho com o valor e o preço.')}
+  <label style="display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600"><input type="checkbox" id="f-ch" style="width:24px;height:24px;flex:none" ${x&&!x.cheio?'':'checked'}>Enchi o tanque</label>
+  ${F('f-posto','Posto (opcional)',x?.posto,'maxlength="60"')}${end('Salvar abastecimento',x&&'Excluir abastecimento')}</form>`},
+flex(){return`<div class="in">${head('Etanol ou gasolina')}<p class="mut">Só vale para carro flex. Digite os preços do posto.</p><div class="two">${F('f-et','Etanol (R$)','','inputmode="decimal" autocomplete="off"')}${F('f-ga','Gasolina (R$)','','inputmode="decimal" autocomplete="off"')}</div><p id="fx" role="status" style="background:var(--bg);border-radius:16px;padding:16px">${flexR()}</p></div>`},
+luz(){return`<div class="in">${head('Luz acesa no painel')}<p class="mut">Vermelha é problema sério: veja abaixo se precisa parar. Amarela é atenção: leve para ver. É uma orientação geral; o manual do carro tem o desenho exato.</p>${LUZ.map(([c,n,p,t])=>`<div style="display:flex;gap:14px"><span class="ic ${c==='v'?'late':'soon'}" style="display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--bg);flex:none">${P(p)}</span><div><b>${n}</b> <span class="${c==='v'?'late':'soon'}">${c==='v'?'vermelha':'amarela'}</span><p style="font-size:15px">${t}</p></div></div>`).join('')}</div>`},
+esp(){const e=car().esp||{};return`<form>${head('Dados rápidos')}<p class="mut">A calibragem e o óleo certos estão no manual ou na etiqueta da porta.</p>${area('f-oleo','Óleo do motor',e.oleo,'Viscosidade e marca')}${area('f-cal','Calibragem dos pneus',e.cal,'Dianteiros e traseiros')}${area('f-pneu','Medida dos pneus',e.pneu,'Está na lateral do pneu')}${area('f-bat','Bateria',e.bat,'Amperagem e data da compra')}${area('f-seg','Telefone do seguro',e.seg,'Assistência 24 horas')}${end('Salvar dados')}</form>`},
+ficha(){const v=car(),l=logs(v);return`<div class="in">${head('Ficha para venda')}<p>Junta os dados do ${esc(v.nome)} e ${l.length===1?'o serviço registrado':`os ${l.length} serviços registrados`} para mostrar ao comprador. A placa não aparece.</p><label style="display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600"><input type="checkbox" id="f-vl" style="width:24px;height:24px;flex:none">Mostrar quanto custou cada serviço</label><button class="btn" data-do="pdf">Imprimir ou salvar em PDF</button><button class="btn alt" data-do="env">Enviar como texto</button></div>`},
 rest(){return`<form>${head('Restaurar backup')}<p>Escolha o arquivo de backup. Ele <b>substitui</b> todos os dados que estão neste celular.</p><label class="f">Arquivo<input id="f-bk" type="file" accept=".json,application/json" required></label>${end('Restaurar')}</form>`},
 ler({r,placa}){const v=car();if(!r)return`<form>${head('Ler print do Detran')}<p>Escolha um ou mais prints da consulta de débitos do <b>${esc(v.nome)}</b>. O Claude lê a imagem e você confere antes de salvar.</p>
   <label class="f">Prints<input id="f-img" type="file" accept="image/jpeg,image/png,image/webp" multiple required><small>Cubra CPF e Renavam se aparecerem. A leitura usa o seu plano do Claude.</small></label>
@@ -305,7 +382,7 @@ ler({r,placa}){const v=car();if(!r)return`<form>${head('Ler print do Detran')}<p
   ${[x.auto&&'Auto '+x.auto,x.dinf&&'infração em '+br(x.dinf),x.pontos&&pl(x.pontos,'ponto','pontos')].filter(Boolean).length?`<p class="mut">${esc([x.auto&&'Auto '+x.auto,x.dinf&&'infração em '+br(x.dinf),x.pontos&&pl(x.pontos,'ponto','pontos')].filter(Boolean).join(' · '))}</p>`:''}</fieldset>`).join('')}${end('Salvar marcadas')}</form>`},
 cta({e}){const c=C.find(x=>x.id===e);if(!c)return'';const x=cst(c),n=x.p.length;
   return`<div class="in">${head(cname(c))}<dl><div><dt>Situação</dt><dd class="${x.s}">${ctx(x)}</dd></div>${c.valor!=null?`<div><dt>${n>1?'Cada parcela':'Valor'}</dt><dd>${rs(c.valor)}</dd></div>${n>1?`<div><dt>Falta pagar</dt><dd>${rs(c.valor*x.op.length)} de ${rs(c.valor*n)}</dd></div>`:''}`:''}${c.auto?`<div><dt>Auto de infração</dt><dd>${esc(c.auto)}</dd></div>`:''}${c.dinf?`<div><dt>Data da infração</dt><dd>${br(c.dinf)}</dd></div>`:''}${c.pontos?`<div><dt>Pontos</dt><dd>${esc(c.pontos)}</dd></div>`:''}</dl>${c.obs?`<p>${esc(c.obs)}</p>`:''}
-  ${x.nx?`<button class="btn" data-do="pay" data-a="${x.nx.k}">Marcar ${n>1?`parcela ${x.nx.i} de ${n}`:''} como paga</button>`:''}<button class="btn alt" data-do="conta" data-e="${esc(e)}">Editar</button>
+  ${x.nx?`<button class="btn" data-do="pay" data-a="${x.nx.k}">Marcar ${n>1?`parcela ${x.nx.i} de ${n}`:''} como paga</button>`:''}<button class="btn alt" data-do="conta" data-e="${esc(e)}">Editar</button>${x.nx&&x.ld>=0?gcal('Pagar '+cname(c),x.nx.due):''}
   <div>${x.p.map(p=>`<div class="par"><div><b>${n>1?'Parcela '+p.i:'Vencimento'}</b><small>${p.pg?(p.pg==='antes'?'Paga antes do cadastro':'Paga em '+br(p.pg)):'Vence em '+br(iso(p.due))}</small></div>${p.pg||n>1?`<button data-do="pay" data-a="${p.k}">${p.pg?'Desmarcar':'Pagar'}</button>`:''}</div>`).join('')}</div></div>`},
 conta({e,t}){const c=e&&C.find(x=>x.id===e),v=car();if(e&&!c)return'';const k=c?.tipo||t||'ipva',f=+String(v.placa||'').slice(-1),ok=/\d$/.test(v.placa||''),old=v.ano&&+v.ano<=today().getFullYear()-20;
   return`<form>${head(c?'Editar conta':'Nova conta')}<label class="f">Tipo<select id="f-ct">${Object.entries(CT).map(([a,n])=>`<option value="${a}" ${a===k?'selected':''}>${n}</option>`).join('')}</select></label>
@@ -327,7 +404,7 @@ log({a,e}){const v=car(),l=e&&L.find(x=>x.id===e);if(e&&!l)return'';
 item({a}){const v=car(),t=items(v).find(x=>x.id===a);if(!t)return'';const c=calc(v,t),h=logs(v).filter(l=>has(l,a));
   return`<div class="in">${head(t.n)}<dl>${c.s!=='none'?`<div><dt>Situação</dt><dd class="${c.s}">${txt(c)}</dd></div><div><dt>Próxima</dt><dd>${due(c)}</dd></div>`:''}${c.prev&&c.s!=='late'?`<div><dt>Previsão pelo km rodado</dt><dd>${br(iso(c.prev))}</dd></div>`:''}<div><dt>A cada</dt><dd>${inter(t)}</dd></div>${v.plano?.[a]&&inter(v.plano[a])!==inter(t)?`<div><dt>No manual</dt><dd>${inter(v.plano[a])}</dd></div>`:''}</dl>${t.nota?`<p>${esc(t.nota)}</p>`:''}
   ${c.falta?'<p>O último registro está sem km. Abra o registro abaixo e complete.</p>':''}
-  <button class="btn" data-do="log" data-a="${esc(a)}">${h.length?'Registrar':'Informar última vez'}</button><button class="btn alt" data-do="plan" data-a="${esc(a)}">Mudar intervalo</button>
+  <button class="btn" data-do="log" data-a="${esc(a)}">${h.length?'Registrar':'Informar última vez'}</button><button class="btn alt" data-do="plan" data-a="${esc(a)}">Mudar intervalo</button>${c.s!=='late'&&quando(c)?gcal(t.n+' - '+v.nome,quando(c)):''}
   ${h.length?`<div><h3 style="font-size:19px">Registros anteriores</h3>${h.map(l=>`<button class="row" data-do="log" data-e="${esc(l.id)}"><span class="c t"><b>${br(l.data)}</b><span>${l.km!=null?num(l.km)+' km':'sem km'}</span></span></button>`).join('')}</div>`:''}</div>`},
 plan({a}){const t=a&&items(car()).find(x=>x.id===a);if(a&&!t)return'';
   return`<form>${head(t?'Intervalo':'Novo item')}${F('f-nome','Nome do item',t?.n,'required maxlength="60"')}<div class="two">${F('f-ikm','A cada (km)',t?.km?num(t.km):'',N)}${F('f-im','A cada (meses)',t?.m||'',N)}</div><p class="mut">Preencha um ou os dois. Vale o que vencer primeiro.</p>${t?.nota?`<p>${esc(t.nota)}</p>`:''}${end('Salvar item',t&&'Parar de acompanhar')}</form>`},
@@ -335,7 +412,7 @@ car({e,t}){const v=e&&V.find(x=>x.id===e),p=v||MODELOS[t];if(e&&!v)return'';
   return`<form>${head(v?'Editar veículo':'Novo veículo')}${v?'':`<div><p style="font-weight:600;margin-bottom:8px">Modelos com os prazos do manual</p><div class="acts" style="margin:0">${Object.entries(MODELOS).map(([k,m])=>`<button type="button" class="btn ${k===t?'':'alt'}" data-do="car" data-t="${k}">${m.nome}</button>`).join('')}</div></div>`}${F('f-nome','Nome',p?.nome,'required maxlength="40" placeholder="Ex.: Gol 1.6"')}
   <div class="two"><label class="f">Tipo<select id="f-tipo">${['carro','moto'].map(x=>`<option value="${x}" ${v?.tipo===x?'selected':''}>${x==='moto'?'Moto':'Carro'}</option>`).join('')}</select></label>${F('f-ano','Ano',p?.ano,N+' maxlength="4"')}</div>
   <div class="two">${v?'':F('f-km','Km atual','',N+' required')}${F('f-placa','Placa (opcional)',v?.placa,'maxlength="8" autocapitalize="characters"')}</div>
-  ${F('f-mes','Km rodados por mês (opcional)',v?.kmMes?num(v.kmMes):'',N,'Ajuda a prever a próxima data. Depois o app calcula sozinho.')}<fieldset><legend>Cor</legend><div class="chips">${Object.entries(CORES).map(([k,h])=>`<label><input type="radio" name="cor" id="cor-${k}" value="${k}" aria-label="${k}" ${(v?.cor||'prata')===k?'checked':''}><span class="cor" style="--c:${h};background:${h}"></span></label>`).join('')}</div></fieldset>${F('f-obs','Observação',v?.obs)}${end('Salvar veículo',v&&'Excluir veículo, histórico e contas')}</form>`}};
+  ${F('f-mes','Km rodados por mês (opcional)',v?.kmMes?num(v.kmMes):'',N,'Ajuda a prever a próxima data. Depois o app calcula sozinho.')}<fieldset><legend>Cor</legend><div class="chips">${Object.entries(CORES).map(([k,h])=>`<label><input type="radio" name="cor" id="cor-${k}" value="${k}" aria-label="${k}" ${(v?.cor||'prata')===k?'checked':''}><span class="cor" style="--c:${h};background:${h}"></span></label>`).join('')}</div></fieldset>${F('f-obs','Observação',v?.obs)}${end('Salvar veículo',v&&'Excluir veículo e todos os registros')}</form>`}};
 function show(k,a={}){const h=D[k](a);if(!h)return;open={k,a};$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function close(){ctl?.abort();open=null;if($('dlg').open)$('dlg').close();$('dlg').innerHTML=''}
 $('dlg').addEventListener('close',()=>{ctl?.abort();open=null});
@@ -344,7 +421,7 @@ const err=m=>{const p=$('err');if(p){p.hidden=!m;p.textContent=m;if(m)p.scrollIn
 function toast(m,u){clearTimeout(tt);undo=u||null;$('toast').firstElementChild.textContent=m;$('toast').lastElementChild.hidden=!u;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,u?8000:3500)}
 const why=x=>x?.code==='quota_exceeded'?'Não há espaço no celular para salvar.':x?.code==='invalid_argument'?'Você não tem permissão para alterar estes dados.':'Não foi possível salvar. Tente de novo.';
 const strip=({id,...r})=>JSON.parse(JSON.stringify(r)),val=i=>$(i)?.value.trim()??'';
-const vd=i=>db.doc('veiculos/'+i),ld=i=>db.doc('registros/'+i),cd=i=>db.doc('contas/'+i);
+const vd=i=>db.doc('veiculos/'+i),ld=i=>db.doc('registros/'+i),cd=i=>db.doc('contas/'+i),ad=i=>db.doc('abast/'+i);
 function reading(v,km,d){const l=(v.leit||[]).filter(x=>x.d!==d&&x.km<=km);return{km,kmEm:d,leit:[...l,{d,km}].slice(-36)}}
 
 const isD=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&iso(pd(x))===x?x:'';
@@ -368,6 +445,13 @@ Responda só com JSON neste formato:
     err({not_granted:'Você não permitiu o uso do Claude neste app. Abra o app de novo para permitir.',rate_limited:'Muitas leituras ou limite do seu plano. Tente mais tarde.',image_rejected:'Não consegui abrir essa imagem. Use um print em JPG ou PNG.',session_expired:'Entre na sua conta do Claude de novo.',images_unavailable:'A leitura de imagem não funciona neste aparelho.',sampling_disabled:'O Claude não está disponível nesta conta.'}[x?.code]||'Não consegui ler o print. Tente de novo ou use uma imagem mais nítida.')}
   finally{b.disabled=false}}
 const SAVE={
+async esp(){await vd(car().id).update({esp:Object.fromEntries(ESP.map(([k])=>[k,val('f-'+k)]))});return['Dados salvos']},
+async abast({e}){const v=car(),x=e&&A.find(a=>a.id===e),data=val('f-data'),km=int(val('f-km')),l=dec(val('f-l')),T=iso(today());
+  if(!data||data>T)return'Confira a data.';if(!km)return'Informe o km do painel.';if(!l||l>300)return'Confira os litros.';
+  if(km>v.km&&v.kmEm&&data<v.kmEm)return`Esse km é maior que o atual (${num(v.km)}). Confira o número ou atualize o km do veículo antes.`;
+  const o=A.filter(a=>a.v===v.id&&a.id!==e),pr=o.find(a=>a.data<data&&a.km>km||a.data>data&&a.km<km);if(pr)return`O km não combina com o abastecimento de ${br(pr.data)} (${num(pr.km)} km).`;
+  await ad(x?e:db.collection('abast').doc().id).set({v:v.id,data,km,l,preco:dec(val('f-preco')),valor:money(val('f-valor')),comb:document.querySelector('[name=fu]:checked')?.value||'g',cheio:$('f-ch').checked,posto:val('f-posto'),criado:x?.criado||Date.now()});
+  if(km>v.km)await vd(v.id).update(reading(v,km,data));tab='his';seg='comb';return['Abastecimento salvo']},
 async rest(){const f=$('f-bk').files[0];if(!f)return'Escolha o arquivo.';try{backup.por(await f.text())}catch(x){return x?.code?why(x):'Esse arquivo não é um backup deste app.'}return['Backup restaurado']},
 async ler({r,placa,v}){const go=[];for(const[i,x]of r.entries()){if(!$(`r${i}-ok`).checked)continue;const venc=val(`r${i}-venc`),n=int(val(`r${i}-n`)),desc=val(`r${i}-desc`),tipo=val(`r${i}-tipo`),mu=tipo==='multa';
     if(!venc)return`Informe o vencimento de ${desc||CT[tipo]}.`;if(!n||n>120)return`Confira as parcelas de ${desc||CT[tipo]}.`;
@@ -394,11 +478,12 @@ async car({e,t}){const v=e&&V.find(x=>x.id===e),md=MODELOS[t],o={nome:val('f-nom
   const km=int(val('f-km'));if(km==null)return'Informe o km atual.';const d=db.collection('veiculos').doc();
   await d.set({...o,...reading({},km,iso(today())),ordem:Date.now(),itens:{},...(md&&o.tipo===md.tipo?{plano:md.plano,fonte:md.fonte}:{})});pick(d.id);tab='sit';return['Veículo adicionado']}};
 const DEL={
+async abast({e}){const x=A.find(a=>a.id===e);await ad(e).delete();return['Abastecimento excluído',()=>ad(e).set(strip(x))]},
 async conta({e}){const c=C.find(x=>x.id===e);await cd(e).delete();return['Conta excluída',()=>cd(e).set(strip(c))]},
 async log({e}){const l=L.find(x=>x.id===e);await ld(e).delete();return['Registro excluído',()=>ld(e).set(strip(l))]},
 async plan({a}){const i=car().id;await vd(i).update({itens:{[a]:{off:true}}});return['Item removido da lista',()=>vd(i).update({itens:{[a]:{off:false}}})]},
-async car({e}){const v=V.find(x=>x.id===e),ls=L.filter(l=>l.v===e),cs=C.filter(c=>c.v===e);await vd(e).delete();for(const l of ls)await ld(l.id).delete();for(const c of cs)await cd(c.id).delete();
-  return['Veículo excluído',async()=>{await vd(e).set(strip(v));for(const l of ls)await ld(l.id).set(strip(l));for(const c of cs)await cd(c.id).set(strip(c))}]}};
+async car({e}){const v=V.find(x=>x.id===e),ls=L.filter(l=>l.v===e),cs=C.filter(c=>c.v===e),as=A.filter(a=>a.v===e);await vd(e).delete();for(const a of as)await ad(a.id).delete();for(const l of ls)await ld(l.id).delete();for(const c of cs)await cd(c.id).delete();
+  return['Veículo excluído',async()=>{await vd(e).set(strip(v));for(const l of ls)await ld(l.id).set(strip(l));for(const c of cs)await cd(c.id).set(strip(c));for(const a of as)await ad(a.id).set(strip(a))}]}};
 async function run(fn,btn){if(!db)return err('Os dados ainda não carregaram.');btn.disabled=true;err('');
   try{const r=await fn(open.a);if(typeof r==='string')err(r);else{close();render();toast(...r)}}catch(x){err(why(x))}finally{btn.disabled=false}}
 $('dlg').addEventListener('submit',e=>{e.preventDefault();if(open?.k==='ler'&&!open.a.r)lerPrint();else if(open)run(SAVE[open.k],e.target.querySelector('.btn:not(.bad)'))});
@@ -406,9 +491,16 @@ $('toast').lastElementChild.onclick=async()=>{const u=undo;$('toast').hidden=tru
 
 function pick(i){vid=i;try{localStorage.setItem('mv-vid',i)}catch{}}
 const lines=v=>logs(v).map(l=>[br(l.data),l.km!=null?num(l.km)+' km':'',[...(l.itens||[]).map(x=>x.n),l.outro].filter(Boolean).join(', '),l.valor!=null?rs(l.valor):'',l.local||'',l.obs||'']);
+async function mandar(t,ok){if(navigator.share)try{await navigator.share({text:t});return}catch(x){if(x?.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);toast(ok)}catch{toast('Não foi possível enviar.')}}
+const nomes=l=>[...(l.itens||[]).map(x=>x.n),l.outro].filter(Boolean).join(', ');
 const ACT={close,
-bkp(){baixar('backup-carros-'+iso(today())+'.json',backup.tirar(),'application/json');toast('Backup salvo em Downloads')},
-add(){tab==='det'?show('conta',{}):show('log')},
+oficina(){const v=car(),a=items(v).map(t=>({t,c:calc(v,t)})).filter(x=>x.c.s==='late'||x.c.s==='soon').sort((x,y)=>y.c.use-x.c.use);
+  mandar([`${[v.nome,v.ano].filter(Boolean).join(' ')}, ${num(v.km)} km`,'Preciso de orçamento para:',...a.map(x=>'- '+x.t.n)].join('\n'),'Lista copiada. É só colar na conversa.')},
+env(){const v=car(),vl=$('f-vl').checked;mandar([[v.nome,v.ano].filter(Boolean).join(' '),num(v.km)+' km',v.obs,'','Histórico de manutenção:',...logs(v).map(l=>'- '+[br(l.data),l.km!=null?num(l.km)+' km':'',nomes(l),vl&&l.valor!=null?rs(l.valor):''].filter(Boolean).join(', '))].filter((x,i)=>x||i===3).join('\n'),'Ficha copiada. É só colar na conversa.')},
+pdf(){const v=car(),vl=$('f-vl').checked,l=logs(v);$('print').innerHTML=`<h1>${esc([v.nome,v.ano].filter(Boolean).join(' '))}</h1><p>${esc([num(v.km)+' km',v.obs].filter(Boolean).join(' · '))}<br>Histórico de manutenção informado pelo dono, em ${br(iso(today()))}</p><table><tr><th>Data</th><th>Km</th><th>Serviço</th>${vl?'<th>Valor</th>':''}</tr>${l.map(x=>`<tr><td>${br(x.data)}</td><td>${x.km!=null?num(x.km):''}</td><td>${esc(nomes(x))}${x.local?'<br>'+esc(x.local):''}</td>${vl?`<td>${x.valor!=null?rs(x.valor):''}</td>`:''}</tr>`).join('')}</table>`;window.print()},
+bkp(){baixar('backup-carros-'+iso(today())+'.json',backup.tirar(),'application/json');try{localStorage.setItem('mv-bkp',iso(today()))}catch{}render();toast('Backup salvo em Downloads')},
+add(){tab==='det'?show('conta',{}):show('novo')},
 sp(b){$('f-venc').value=b.dataset.a;if(!val('f-desc'))$('f-desc').value='IPVA 2027'},
 async pay(b){const e=open.a.e,k=b.dataset.a,c=C.find(x=>x.id===e);b.disabled=true;try{await cd(e).update({pg:{[k]:c.pg?.[k]?null:iso(today())}});toast(c.pg?.[k]?'Parcela desmarcada':'Pagamento registrado')}catch(x){toast(why(x))}finally{b.disabled=false}},
 async copy(){const v=car(),t=[`Histórico de manutenção: ${[v.nome,v.ano].filter(Boolean).join(' ')}`,`Km atual: ${num(v.km)}`,'',...lines(v).map(l=>l.filter(Boolean).join(' - '))].join('\n');
@@ -417,9 +509,12 @@ async csv(){const v=car(),c=x=>'"'+String(x).replace(/"/g,'""')+'"',t='\ufeff'+[
   try{await dl.save({filename:'historico-manutencao.csv',data:t})}catch{toast('A planilha não foi baixada.')}},
 del(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Toque de novo para confirmar';return}run(DEL[open.k],b)}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.tab){tab=d.tab;render();scrollTo(0,0)}else if(d.car){pick(d.car);render()}
+  if(d.tab){tab=d.tab;render();scrollTo(0,0)}else if(d.seg){seg=d.seg;render()}else if(d.ms){ms=d.ms;render()}else if(d.car){pick(d.car);render()}
   else if(d.do)ACT[d.do]?ACT[d.do](b):D[d.do]&&show(d.do,{a:d.a,e:d.e,t:d.t})});
 $('dlg').addEventListener('change',e=>{if(e.target.id==='f-ct')for(const k of['ipva','multa'])$('b-'+k).hidden=e.target.value!==k});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open?abre.add(k):abre.delete(k)},true);
+$('dlg').addEventListener('input',e=>{const i=e.target.id;if(i==='f-et'||i==='f-ga')$('fx').innerHTML=flexR();
+  if(open?.k==='abast'){const l=dec(val('f-l')),p=dec(val('f-preco')),t=money(val('f-valor'));if(i==='f-l'&&l&&p)$('f-valor').value=vg(l*p,2);else if((i==='f-valor'||i==='f-preco')&&t&&p)$('f-l').value=vg(t/p,3)}});
 $('q').addEventListener('input',()=>car()&&his(car()));
 
 // Resumo para o widget da tela inicial: um documento (resumo/widget) com o que vence, em datas fixas. km 999999 = sem prazo por km.
@@ -433,30 +528,31 @@ function resumo(){const o=[],SEM=999999,tx=s=>String(s).replace(/\u00a0/g,' ');
     for(const{c,x}of mine(v))if(x.nx){const d=iso(x.nx.due);o.push({title:cname(c).slice(0,31),car:nm,note:tx([c.valor!=null&&rs(c.valor),(c.n||1)>1&&`parcela ${x.nx.i} de ${c.n}`].filter(Boolean).join(', ')),due:d,km:SEM,order:d})}}
   return{items:o.sort((a,b)=>a.order.localeCompare(b.order)).slice(0,24),cars:V.slice(0,6).map(v=>({name:[v.nome,v.ano].filter(Boolean).join(' '),km:num(v.km)+' km'}))}}
 const plain=x=>Array.isArray(x)?x.map(plain):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,plain(x[k])])):x;
-function syncR(){clearTimeout(rt);if(okV&&okL&&okC&&okR)rt=setTimeout(async()=>{const n=JSON.stringify(plain(resumo()));if(n===RS)return;RS=n;try{await db.doc('resumo/widget').set(JSON.parse(n))}catch{}},1500)}
+function syncR(){clearTimeout(rt);if(okV&&okL&&okC&&okA&&okR)rt=setTimeout(async()=>{const n=JSON.stringify(plain(resumo()));if(n===RS)return;RS=n;try{await db.doc('resumo/widget').set(JSON.parse(n))}catch{}},1500)}
 
 /* ---------- dados ---------- */
 let back=null;
-function restore(){if(!back||!okV||!okL||!okC)return;const s=back;back=null;if(s.vid)vid=s.vid;if(s.tab)tab=s.tab;render();
+function restore(){if(!back||!okV||!okL||!okC||!okA)return;const s=back;back=null;if(s.vid)vid=s.vid;if(s.tab)tab=s.tab;if(s.seg)seg=s.seg;render();
   if(s.open&&D[s.open.k]){show(s.open.k,s.open.a);for(const[i,x]of s.vals||[]){const f=$(i);if(f&&f.type!=='file')/check|radio/.test(f.type)?f.checked=x:f.value=x}$('f-ct')?.dispatchEvent(new Event('change',{bubbles:true}))}}
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({tab,vid,open,vals:open?[...$('dlg').querySelectorAll('input,select')].map(f=>[f.id,/check|radio/.test(f.type)?f.checked:f.value]):[]}));
+hot?.snapshot?.(()=>({tab,seg,vid,open,vals:open?[...$('dlg').querySelectorAll('input,select')].map(f=>[f.id,/check|radio/.test(f.type)?f.checked:f.value]):[]}));
 hot?.ready?.(d=>{back=d&&d.tab?d:null;restore()});
 render();
 (async()=>{
   const slow=setTimeout(()=>{fail='Está demorando para carregar. Verifique a internet.';render()},10000);
-  const dead=()=>{clearTimeout(slow);fail='Não foi possível abrir seus dados. Entre na sua conta e abra o app de novo.';if(!okV||!okL||!okC)render();else toast('Sem conexão com os dados. Abra o app de novo.')};
+  const dead=()=>{clearTimeout(slow);fail='Não foi possível abrir seus dados. Entre na sua conta e abra o app de novo.';if(!okV||!okL||!okC||!okA)render();else toast('Sem conexão com os dados. Abra o app de novo.')};
   const c=window.claude;if(!c?.use)return dead();
   c.use('downloads').then(x=>{dl=x;if(x&&tab==='vei')render()}).catch(()=>{});
   c.use('sample').then(async x=>{if(x&&(await x.limits()).images){smp=x;if(tab==='det')render()}}).catch(()=>{});
   try{db=await c.use('db')}catch{}
   if(!db)return dead();
   const fresh=new Set;
-  const sub=(n,f)=>db.collection(n).onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;if(!s.metadata?.fromCache)fresh.add(n);f(s.docs.map(d=>({...d.data(),id:d.id})));if(okV&&okL&&okC){clearTimeout(slow);fail=''}render();restore();if(fresh.size===3)syncR();if(open?.k==='cta'){const y=$('dlg').scrollTop;show(open.k,open.a);$('dlg').scrollTop=y}},dead);
+  const sub=(n,f)=>db.collection(n).onSnapshot(s=>{if(s.empty&&s.metadata?.fromCache)return;if(!s.metadata?.fromCache)fresh.add(n);f(s.docs.map(d=>({...d.data(),id:d.id})));if(okV&&okL&&okC&&okA){clearTimeout(slow);fail=''}render();restore();if(fresh.size===4)syncR();if(open?.k==='cta'){const y=$('dlg').scrollTop;show(open.k,open.a);$('dlg').scrollTop=y}},dead);
   sub('veiculos',a=>{V=a.filter(v=>typeof v.km==='number').sort((x,y)=>(x.ordem||0)-(y.ordem||0));okV=1});
   sub('registros',a=>{L=a.filter(l=>/^\d{4}-\d\d-\d\d$/.test(l.data));okL=1});
   sub('contas',a=>{C=a.filter(c=>/^\d{4}-\d\d-\d\d$/.test(c.venc));okC=1});
-  db.doc('resumo/widget').onSnapshot(s=>{if(s.metadata?.fromCache)return;RS=s.exists?JSON.stringify(plain(s.data())):'';okR=1;if(fresh.size===3)syncR()},()=>{});
+  sub('abast',a=>{A=a.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.data)&&x.km>0&&x.l>0);okA=1});
+  db.doc('resumo/widget').onSnapshot(s=>{if(s.metadata?.fromCache)return;RS=s.exists?JSON.stringify(plain(s.data())):'';okR=1;if(fresh.size===4)syncR()},()=>{});
 })();
 }
 </script>
